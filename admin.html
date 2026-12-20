@@ -63,6 +63,19 @@
             </div>
             <button class="btn btn-primary" id="add-work">+ 新增成果</button>
           </div>
+          <div class="inline-form" id="edit-form" hidden>
+            <h3 id="modal-title">新增成果</h3>
+            <label>标题<input type="text" id="f-title"></label>
+            <label>简介<textarea id="f-summary" rows="3"></textarea></label>
+            <div class="inline-form-row">
+              <label>类型<select id="f-type"><option value="image">图片</option><option value="video">视频</option><option value="audio">音频</option><option value="doc">文档</option></select></label>
+              <label>板块<select id="f-slug"><option value="principle">原理讲解</option><option value="capability">能力拆解</option><option value="gallery">作品示例</option><option value="compare">效果对比</option><option value="notes">实验记录</option></select></label>
+            </div>
+            <div class="inline-form-actions">
+              <button class="btn btn-ghost" id="modal-cancel">取消</button>
+              <button class="btn btn-primary" id="modal-save">保存</button>
+            </div>
+          </div>
           <div class="admin-table-wrap">
             <table class="admin-table">
               <thead><tr><th>ID</th><th>标题</th><th>类型</th><th>板块</th><th>操作</th></tr></thead>
@@ -95,22 +108,6 @@
     </div>
   </div>
 
-  <!-- 编辑弹窗 -->
-  <div class="modal-mask" id="edit-modal" hidden>
-    <div class="modal">
-      <h3 id="modal-title">新增成果</h3>
-      <label>标题<input type="text" id="f-title"></label>
-      <label>简介<textarea id="f-summary" rows="3"></textarea></label>
-      <div class="modal-row">
-        <label>类型<select id="f-type"><option value="image">图片</option><option value="video">视频</option><option value="audio">音频</option><option value="doc">文档</option></select></label>
-        <label>板块<select id="f-slug"><option value="principle">原理讲解</option><option value="capability">能力拆解</option><option value="gallery">作品示例</option><option value="compare">效果对比</option><option value="notes">实验记录</option></select></label>
-      </div>
-      <div class="modal-actions">
-        <button class="btn btn-ghost" id="modal-cancel">取消</button>
-        <button class="btn btn-primary" id="modal-save">保存</button>
-      </div>
-    </div>
-  </div>
 </main>
 
 <script src="data/entries.js"></script>
