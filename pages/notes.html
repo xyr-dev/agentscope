@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<base href="../">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实验记录 · AgentScope 智能体科普站</title>
+<meta name="description" content="建站过程中的方案、提示词与踩坑记录，可下载原文。">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="frontend/css/main.css">
+</head>
+<body data-page="list" data-slug="notes">
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="pages/index.html">
+      <span class="brand-mark">A</span>
+      <span>AgentScope <span class="brand-sub">/ agent.com</span></span>
+    </a>
+    <button class="nav-toggle" aria-label="菜单">☰</button>
+    <div class="nav-links">
+      <a href="pages/index.html">首页</a>
+      <a href="pages/principle.html">原理讲解</a>
+      <a href="pages/capability.html">能力拆解</a>
+      <a href="pages/gallery.html">作品示例</a>
+      <a href="pages/compare.html">效果对比</a>
+      <a href="pages/agent.html">体验智能体</a>
+      <a href="pages/notes.html">实验记录</a>
+      <a href="pages/about.html">关于</a>
+      <a href="pages/login.html">管理后台</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="section-sm">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:0">
+        <span class="kicker">Notes / 记录</span>
+        <h1 style="font-size:clamp(1.8rem,4.4vw,2.6rem)">建站过程，也是一次实验</h1>
+        <p>从方案设计、提示词迭代到踩坑修复，把可下载的过程文档也一并归档，方便复盘与复用。</p>
+      </div>
+    </div>
+  </section>
+  <section class="section-sm" style="padding-top:20px">
+    <div class="wrap">
+      <p id="list-head" style="color:var(--ink-soft);margin-bottom:20px">建站过程中的方案、提示词与踩坑记录，可下载原文。</p>
+      <div class="grid" id="list-grid"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        AgentScope
+        <p>生成式人工智能课程大作业 · 选题三「生成式 AI 科普专题站」，围绕智能体专题，作品均取自本学期实验成果。</p>
+      </div>
+      <div class="footer-links">
+        <div><h4>科普内容</h4><a href="pages/principle.html">原理讲解</a><a href="pages/capability.html">能力拆解</a><a href="pages/compare.html">效果对比</a></div>
+        <div><h4>实验成果</h4><a href="pages/gallery.html">作品示例</a><a href="pages/notes.html">实验记录</a><a href="pages/about.html">关于与留言</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AgentScope · 自有域名 agent.com</span>
+      <span class="palette">配色 <i class="sw" style="background:#0F766E"></i><i class="sw" style="background:#5EEAD4"></i><i class="sw" style="background:#D9E9E5;border:1px solid #cbd5e1"></i></span>
+    </div>
+  </div>
+</footer>
+
+<script src="database/entries.js"></script>
+<script src="frontend/js/app.js"></script>
+</body>
+</html>
