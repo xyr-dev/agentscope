@@ -166,11 +166,36 @@
     bindLikes(el);
   }
 
-  /* ---------- 首页 ---------- */
+  /* ---------- 首页（杂志版：头条 + 侧栏） ---------- */
+  function leadHTML(e) {
+    var tagCls = MEDIA_TAG_CLASS[e.media_type] || '';
+    return '<a class="mz-lead" href="detail.html?id=' + e.entry_id + '">' +
+      '<div class="mz-lead-cover"><img src="' + esc(e.cover_path) + '" alt="' + esc(e.title) + '">' +
+      '<span class="mz-lead-badge tag ' + tagCls + '">' + (MEDIA_LABEL[e.media_type] || e.media_type) + '</span></div>' +
+      '<div class="mz-lead-body"><h3>' + esc(e.title) + '</h3><p>' + esc(e.summary) + '</p>' +
+      '<div class="mz-lead-meta"><span>' + esc(SLUG_LABEL[e.slug] || '') + ' · ' + (e.read_min || 3) + ' 分钟阅读</span>' +
+      '<span>♥ ' + likeCount(e.entry_id) + '</span></div></div></a>';
+  }
+  function sideHTML(e) {
+    return '<a class="mz-side-item" href="detail.html?id=' + e.entry_id + '">' +
+      '<img src="' + esc(e.cover_path) + '" alt="' + esc(e.title) + '">' +
+      '<span><h4>' + esc(e.title) + '</h4><div class="mz-side-meta">' +
+      esc(SLUG_LABEL[e.slug] || '') + ' · ' + (e.read_min || 3) + ' 分钟</div></span></a>';
+  }
   function initHome() {
-    var featured = ENTRIES.filter(function (e) { return e.featured; }).slice(0, 3);
-    if (!featured.length) featured = ENTRIES.slice(0, 3);
-    renderGrid('featured-grid', featured);
+    var featured = ENTRIES.filter(function (e) { return e.featured; }).slice(0, 4);
+    if (!featured.length) featured = ENTRIES.slice(0, 4);
+    var lead = byId('featured-lead');
+    if (lead) {
+      lead.innerHTML = featured[0] ? leadHTML(featured[0]) : '';
+      var side = byId('featured-side');
+      if (side) {
+        side.innerHTML = featured.slice(1).map(sideHTML).join('') +
+          '<div class="mz-side-more"><a href="gallery.html">浏览全部作品示例</a></div>';
+      }
+    } else {
+      renderGrid('featured-grid', featured.slice(0, 3)); // 兼容旧结构
+    }
     var n = byId('stat-entries'); if (n) n.textContent = ENTRIES.length;
     var c = byId('stat-cats'); if (c) c.textContent = CATS.length;
     var m = byId('stat-media');
