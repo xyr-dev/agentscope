@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>对话智能体 · AgentScope 智能体科普站</title>
+<meta name="description" content="和你身边这位智能体聊一聊：问它智能体是什么、能做什么，或让它帮你算一算、查一查。">
+<link rel="icon" href="static/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/agent.css">
+</head>
+<body data-page="agent">
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">A</span>
+      <span>AgentScope <span class="brand-sub">/ agent.com</span></span>
+    </a>
+    <button class="nav-toggle" aria-label="菜单">☰</button>
+    <div class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="principle.html">原理讲解</a>
+      <a href="capability.html">能力拆解</a>
+      <a href="gallery.html">作品示例</a>
+      <a href="compare.html">效果对比</a>
+      <a href="agent.html">对话智能体</a>
+      <a href="notes.html">实验记录</a>
+      <a href="about.html">关于</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="section-sm">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:0">
+        <span class="kicker">CHAT / 对话体验</span>
+        <h1 style="font-size:clamp(1.8rem,4.4vw,2.6rem)">和智能体聊两句</h1>
+        <p>这位助手知道本站讲的所有内容，也能调用一些工具帮你算、帮你查。问它问题试试——它是教学演示，回答基于本地知识库，不会真的联网。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm" style="padding-top:20px">
+    <div class="wrap agent-layout">
+
+      <!-- 左侧：介绍 + 快捷问题 -->
+      <aside class="agent-panel">
+        <div class="agent-bot">
+          <div class="bot-avatar">A</div>
+          <div>
+            <h2>小智 <span class="bot-status"><i></i> 在线</span></h2>
+            <p>AgentScope 科普助手</p>
+          </div>
+        </div>
+        <div class="agent-about">
+          <p>我是本站的智能体向导。你可以问我：</p>
+          <ul>
+            <li>智能体到底是什么？</li>
+            <li>它能调用哪些工具？</li>
+            <li>ReAct 循环是什么？</li>
+            <li>帮我算算折扣价</li>
+          </ul>
+        </div>
+        <div class="agent-panel-sep"></div>
+        <div class="agent-quick-head">试试这些提问</div>
+        <div class="quick-questions" id="quick-questions">
+          <button class="quick-q">智能体是什么？</button>
+          <button class="quick-q">智能体和普通聊天机器人有什么区别？</button>
+          <button class="quick-q">它怎么调用工具？</button>
+          <button class="quick-q">ReAct 循环是什么意思？</button>
+          <button class="quick-q">帮我算 200 元打 85 折是多少</button>
+          <button class="quick-q">今天需要带伞吗？</button>
+          <button class="quick-q">你们有哪些实验作品？</button>
+        </div>
+        <div class="agent-notice">
+          <b>教学演示说明</b>
+          <p>这是本地规则驱动的模拟助手，回答与工具结果均为预设内容，用来展示智能体的对话与工具调用形态，不会真的联网或执行操作。</p>
+        </div>
+      </aside>
+
+      <!-- 右侧：聊天窗口 -->
+      <div class="chat-window">
+        <div class="chat-head">
+          <div class="chat-head-title"><span class="chat-dot"></span> 对话中 · 小智</div>
+          <button class="chat-clear" id="chat-clear" title="清空对话">↺ 清空</button>
+        </div>
+
+        <div class="chat-messages" id="chat-messages" aria-live="polite">
+          <!-- 欢迎语由 JS 注入 -->
+        </div>
+
+        <div class="chat-typing" id="chat-typing" hidden>
+          <span></span><span></span><span></span>
+        </div>
+
+        <form class="chat-input-row" id="chat-form">
+          <input type="text" id="chat-input" placeholder="输入你的问题，回车发送…" autocomplete="off">
+          <button type="submit" class="chat-send" id="chat-send">发送 ➤</button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        AgentScope
+        <p>生成式人工智能课程大作业 · 选题三「生成式 AI 科普专题站」，围绕智能体专题，作品均取自本学期实验成果。</p>
+      </div>
+      <div class="footer-links">
+        <div><h4>科普内容</h4><a href="principle.html">原理讲解</a><a href="capability.html">能力拆解</a><a href="compare.html">效果对比</a></div>
+        <div><h4>实验成果</h4><a href="gallery.html">作品示例</a><a href="agent.html">对话智能体</a><a href="notes.html">实验记录</a><a href="about.html">关于与留言</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AgentScope · 自有域名 agent.com</span>
+      <span class="palette">配色 <i class="sw" style="background:#0F766E"></i><i class="sw" style="background:#5EEAD4"></i><i class="sw" style="background:#D9E9E5;border:1px solid #cbd5e1"></i></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/agent.js"></script>
+</body>
+</html>
