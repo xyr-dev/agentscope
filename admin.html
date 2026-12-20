@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>管理后台 · AgentScope</title>
+<link rel="icon" href="static/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body data-page="admin">
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">A</span>
+      <span>AgentScope <span class="brand-sub">/ agent.com</span></span>
+    </a>
+    <button class="nav-toggle" aria-label="菜单">☰</button>
+    <div class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="principle.html">原理讲解</a>
+      <a href="capability.html">能力拆解</a>
+      <a href="gallery.html">作品示例</a>
+      <a href="compare.html">效果对比</a>
+      <a href="agent.html">体验智能体</a>
+      <a href="notes.html">实验记录</a>
+      <a href="about.html">关于</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="admin-wrap">
+    <aside class="admin-side">
+      <div class="admin-side-head">
+        <div class="admin-avatar">A</div>
+        <div><b>管理员</b><span>admin · 演示账号</span></div>
+      </div>
+      <nav class="admin-nav">
+        <button class="admin-nav-item active" data-tab="works">📚 作品管理</button>
+        <button class="admin-nav-item" data-tab="msgs">💬 留言查看</button>
+      </nav>
+      <div class="admin-side-foot">
+        <a href="index.html">← 返回网站</a>
+        <button id="logout-btn">退出登录</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <div class="admin-topbar">
+        <h1 id="page-title">作品管理</h1>
+        <span class="demo-chip">演示模式 · 数据仅存本机</span>
+      </div>
+
+      <!-- 作品管理 -->
+      <section class="admin-tab" id="tab-works">
+        <div class="admin-card">
+          <div class="admin-card-head">
+            <div>
+              <h2>成果列表</h2>
+              <p>共 <b id="work-count">0</b> 条。增删改只写入本机浏览器，不影响线上真实数据。</p>
+            </div>
+            <button class="btn btn-primary" id="add-work">+ 新增成果</button>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>ID</th><th>标题</th><th>类型</th><th>板块</th><th>操作</th></tr></thead>
+              <tbody id="work-rows"></tbody>
+            </table>
+          </div>
+          <div class="admin-reset">
+            <button class="btn btn-ghost" id="reset-works">↺ 恢复默认数据</button>
+            <span id="work-tip"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 留言查看 -->
+      <section class="admin-tab" id="tab-msgs" hidden>
+        <div class="admin-card">
+          <div class="admin-card-head">
+            <div>
+              <h2>访客留言</h2>
+              <p>共 <b id="msg-count">0</b> 条。留言存在访客本机，这里只能看到<b>当前这台电脑</b>的留言。</p>
+            </div>
+          </div>
+          <div id="msg-list" class="admin-msg-list"></div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-head"><div><h2>评论</h2><p>本机浏览器对各成果的评论。</p></div></div>
+          <div id="comment-list" class="admin-msg-list"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 编辑弹窗 -->
+  <div class="modal-mask" id="edit-modal" hidden>
+    <div class="modal">
+      <h3 id="modal-title">新增成果</h3>
+      <label>标题<input type="text" id="f-title"></label>
+      <label>简介<textarea id="f-summary" rows="3"></textarea></label>
+      <div class="modal-row">
+        <label>类型<select id="f-type"><option value="image">图片</option><option value="video">视频</option><option value="audio">音频</option><option value="doc">文档</option></select></label>
+        <label>板块<select id="f-slug"><option value="principle">原理讲解</option><option value="capability">能力拆解</option><option value="gallery">作品示例</option><option value="compare">效果对比</option><option value="notes">实验记录</option></select></label>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="modal-cancel">取消</button>
+        <button class="btn btn-primary" id="modal-save">保存</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="data/entries.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>
