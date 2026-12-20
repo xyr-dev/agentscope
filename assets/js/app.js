@@ -244,10 +244,10 @@
     var strip = byId('repair-strip');
     if (strip) {
       strip.innerHTML = '<article class="compare-card"><div class="cc-head"><h3>图像编辑前后对照：老照片修复</h3>' +
-        '<p>本学期的图生图实验成果，左为原图，右为修复后效果。</p></div><div class="compare-pair">' +
-        '<div class="compare-pane pane-before"><figure><img src="static/img/cats/cat-compare-before.png" alt="修复前"></figure><span class="pane-label">修复前</span></div>' +
+        '<p>本学期的图生图实验成果，左为原图，右为修复后效果。</p></div><div class="compare-pair compare-restore">' +
+        '<div class="compare-pane pane-before"><figure><img class="restore-img" src="static/img/restore/old-photo-before.jpg" alt="修复前：黑白老照片"></figure><span class="pane-label">修复前</span></div>' +
         '<div class="compare-divider"></div>' +
-        '<div class="compare-pane pane-after"><figure><img src="static/img/cats/cat-compare-after.png" alt="修复后"></figure><span class="pane-label">修复后</span></div>' +
+        '<div class="compare-pane pane-after"><figure><img class="restore-img" src="static/img/restore/old-photo-after.jpg" alt="修复后：上色修复"></figure><span class="pane-label">修复后</span></div>' +
         '</div></article>';
     }
   }
