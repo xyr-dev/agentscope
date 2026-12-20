@@ -144,13 +144,13 @@
     </div>
   </section>
 
-  <!-- 附加：示例问答 + 提示词模板库 -->
+  <!-- 附加：提示词模板库 -->
   <section class="section-sm">
     <div class="wrap">
       <div class="section-head">
-        <span class="kicker">CHAT / 继续聊聊</span>
+        <span class="kicker">Prompt Kit / 提示词模板库</span>
         <h2>看完演示，想聊得更深？</h2>
-        <p>下面有两个工具：<b>示例问答</b>用预设内容演示对话形态，<b>不接入任何模型</b>；<b>提示词模板库</b>帮你把问题写好，一键复制到你自己配置的 AI 对话入口继续深入。本站不保存、不索要任何 API 密钥。</p>
+        <p>挑一个模板，一键复制到你自己配置的 AI 对话入口继续深入。本站不接入任何模型、不保存、不索要任何 API 密钥。</p>
       </div>
 
       <!-- 提示词模板库 -->
@@ -214,30 +214,6 @@
           </div>
         </div>
       </div>
-
-      <!-- 示例问答（明确标注未接入模型） -->
-      <div class="demo-notice">
-        <b>⚠ 示例问答 · 未接入模型</b>
-        <p>下面的对话由本地预设规则生成，是<b>示例数据</b>，不是真正的 AI 模型回复。想获得真实、开放的回答，请用上面的提示词模板去你自己的 AI 对话入口。</p>
-      </div>
-      <div class="mini-chat">
-        <div class="mini-chat-quick">
-          <span class="mini-chat-quick-title">示例问题（预设回答）：</span>
-          <button class="quick-q">智能体是什么？</button>
-          <button class="quick-q">和聊天机器人有啥区别？</button>
-          <button class="quick-q">帮我算 200 元打 85 折</button>
-          <button class="quick-q">有哪些实验作品？</button>
-        </div>
-        <div class="mini-chat-window">
-          <div class="mini-chat-head"><span class="chat-dot"></span> 示例助手 · 未接入模型 <button class="chat-clear" id="chat-clear">↺ 清空</button></div>
-          <div class="mini-chat-messages" id="chat-messages" aria-live="polite"></div>
-          <div class="chat-typing" id="chat-typing" hidden><span></span><span></span><span></span></div>
-          <form class="chat-input-row" id="chat-form">
-            <input type="text" id="chat-input" placeholder="输入问题，回车发送（示例回答）…" autocomplete="off">
-            <button type="submit" class="chat-send">发送 ➤</button>
-          </form>
-        </div>
-      </div>
     </div>
   </section>
 </main>
@@ -262,6 +238,6 @@
 </footer>
 
 <script src="assets/js/agent.js"></script>
-<script src="assets/js/agent-chat.js"></script>
+<script src="assets/js/prompt-kit.js"></script>
 </body>
 </html>
