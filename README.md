@@ -4,6 +4,26 @@
 纯静态站点（HTML + CSS + 原生 JS），无需构建、无需后端、不接入任何模型或 API 密钥，可直接部署到 GitHub Pages。
 「体验智能体」页提供 ReAct 循环演示与轻量对话区（本地预设规则，标注示例数据、未接入模型）。
 
+## 目录结构（技术分层）
+
+```
+site/
+├── index.html      站点入口（跳转到 pages/index.html）
+├── pages/          网页层：11 个 HTML 页面
+├── frontend/       前端层：css/ 样式、js/ 交互脚本
+│   ├── css/
+│   └── js/
+├── backend/        后端层：登录与管理后台逻辑（本作为前端演示）
+├── database/       数据层：entries.js / entries.json（成果数据）
+├── assets/         资源层：img/ 图片、video/ 视频、audio/ 音频、doc/ 文档
+│   └── legacy/     旧版遗留文件（未被引用）
+├── .nojekyll
+└── README.md
+```
+
+> 说明：本站为纯静态站，无真实后端与数据库。`backend/`、`database/` 为按课程作业技术分层要求组织的目录；数据与登录均为本地/演示实现。
+> 各页面通过 `<base href="../">` 统一资源解析路径，移动目录后引用仍正确。
+
 ## 本地预览
 
 在本目录执行任意静态服务器即可，例如：
