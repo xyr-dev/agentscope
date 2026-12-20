@@ -88,13 +88,79 @@
     },
     {
       test: function (q) { return /天气|带伞|下雨|降雨|气温|穿什么/.test(q); },
-      call: function () {
-        return {
-          name: "天气查询",
-          code: 'weather(city="北京", date="今天")',
-          result: "北京今天多云转小雨，降水概率 70%，18–24℃，下午短时降雨。",
-          answer: "建议带伞 ☂️。\n\n我查到北京今天多云转小雨，降水概率约 70%，下午有短时降雨，气温 18–24℃。带把折叠伞更稳妥。\n\n（演示：这是我调用天气工具拿到的结果。真实智能体会接入实时天气 API。）"
-        };
+      call: function (q) {
+        // 从问题里提取城市：优先常见城市名，其次「XX的天气」
+        var CITY_NAMES = ["北京", "上海", "广州", "深圳", "杭州", "成都", "武汉", "西安", "南京", "重庆", "苏州", "天津", "长沙", "青岛"];
+        var city = null;
+        for (var i = 0; i < CITY_NAMES.length; i++) {
+          if (q.indexOf(CITY_NAMES[i]) !== -1) { city = CITY_NAMES[i]; break; }
+        }
+        if (!city) {
+          var m = q.match(/([\u4e00-\u9fa5]{2,3})的?天气/);
+          city = m ? m[1] : "北京";
+        }
+        var code = 'weather(city="' + city + '")';
+        // 真实调用云函数；失败则降级到演示数据
+        return fetch("/api/weather?city=" + encodeURIComponent(city), { headers: { Accept: "application/json" } })
+          .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+          .then(function (d) {
+            if (d.error) throw new Error(d.error);
+            var umbrella = (d.precipProbability != null && d.precipProbability >= 40) || /雨/.test(d.weather);
+            var tip = umbrella ? "建议带伞 ☂️" : "不用带伞，天气不错 ☀️";
+            return {
+              name: "天气查询（实时）",
+              code: code,
+              result: d.city + " " + d.time + "：" + d.weather + "，" + d.temperature + "℃" +
+                (d.precipProbability != null ? "，降水概率 " + d.precipProbability + "%" : ""),
+              answer: tip + "。\n\n" + d.city + "当前" + d.weather + "，气温 " + d.temperature +
+                "℃" + (d.minTemp != null ? "（今日 " + d.minTemp + "～" + d.maxTemp + "℃）" : "") +
+                (d.precipProbability != null ? "，降水概率约 " + d.precipProbability + "%" : "") +
+                "。\n\n数据来源：" + d.source + "（实时，缓存 10 分钟）。",
+              live: true
+            };
+          })
+          .catch(function () {
+            return {
+              name: "天气查询（演示）",
+              code: code,
+              result: "实时服务未连接，显示演示数据。",
+              answer: "我试着查了实时天气，但当前站点没有部署云函数（GitHub Pages 静态版）。\n\n在 Vercel 部署并启用 /api/weather 后，这里会显示真实天气。演示数据：北京今天多云，带把伞更稳妥。",
+              live: false
+            };
+          });
+      }
+    },
+    {
+      test: function (q) { return /汇率|换算|多少人民币|美元|欧元|日元|exchange|兑换/.test(q); },
+      call: function (q) {
+        var from = /欧元/.test(q) ? "EUR" : /日元/.test(q) ? "JPY" : /美元/.test(q) ? "USD" :
+          (q.match(/\b(USD|EUR|JPY|GBP|HKD)\b/i) || [,"USD"])[1].toUpperCase();
+        var to = /人民币|元/.test(q) ? "CNY" : "CNY";
+        var num = q.match(/([0-9]+(?:\.[0-9]+)?)/);
+        var amount = num ? parseFloat(num[1]) : 100;
+        var code = 'exchange(from="' + from + '", to="' + to + '")';
+        return fetch("/api/exchange?from=" + from + "&to=" + to, { headers: { Accept: "application/json" } })
+          .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+          .then(function (d) {
+            if (d.error) throw new Error(d.error);
+            var converted = Math.round(amount * d.rate * 100) / 100;
+            return {
+              name: "汇率查询（实时）",
+              code: code,
+              result: "1 " + from + " = " + d.rate + " " + to + "（" + d.date + "）",
+              answer: "按最新汇率：" + amount + " " + from + " ≈ 「" + converted + " " + to + "」。\n\n1 " + from + " = " + d.rate + " " + to + "，数据日期 " + d.date + "，来源 " + d.source + "。",
+              live: true
+            };
+          })
+          .catch(function () {
+            return {
+              name: "汇率查询（演示）",
+              code: code,
+              result: "实时服务未连接，显示演示数据。",
+              answer: "实时汇率需要Vercel云函数支持（GitHub Pages 静态版没有）。\n\n部署后这里会显示真实汇率。演示：100 美元 ≈ 670 元人民币。",
+              live: false
+            };
+          });
       }
     }
   ];
@@ -141,22 +207,34 @@
   function botRespond(q) {
     typingEl.hidden = false;
     setTimeout(function () {
-      typingEl.hidden = true;
-      var toolHtml = "", answer = null, tool = null;
+      var tool = null;
       TOOLS.forEach(function (t) { if (!tool && t.test(q)) tool = t; });
-      if (tool) {
-        var res = tool.call(q);
-        toolHtml = '<div class="tool-card"><div class="tool-title">🔧 调用工具：' + esc(res.name) + "</div>" +
-          '<div class="tool-code">' + esc(res.code) + "</div>" +
-          '<div class="tool-result">→ ' + esc(res.result) + "</div></div>";
-        answer = res.answer;
-      } else {
-        var hit = matchKB(q);
-        answer = hit ? hit.answer : FALLBACKS[fallbackIdx++ % FALLBACKS.length];
+
+      function finish(res) {
+        typingEl.hidden = true;
+        var toolHtml = "";
+        if (res) {
+          toolHtml = '<div class="tool-card"><div class="tool-title">🔧 调用工具：' + esc(res.name) + "</div>" +
+            '<div class="tool-code">' + esc(res.code) + "</div>" +
+            '<div class="tool-result">→ ' + esc(res.result) + "</div></div>";
+        }
+        var answer = res ? res.answer : (function () {
+          var hit = matchKB(q);
+          return hit ? hit.answer : FALLBACKS[fallbackIdx++ % FALLBACKS.length];
+        })();
+        var wrap = addMessage("bot", '<span class="type-text"></span>' + toolHtml);
+        typeAnswer(wrap.querySelector(".type-text"), answer);
       }
-      var wrap = addMessage("bot", '<span class="type-text"></span>' + toolHtml);
-      typeAnswer(wrap.querySelector(".type-text"), answer);
-    }, 600);
+
+      if (tool) {
+        var maybe = tool.call(q);
+        // 工具可能返回 Promise（实时 API）或直接对象（本地计算器）
+        if (maybe && typeof maybe.then === "function") maybe.then(finish).catch(function () { finish(null); });
+        else finish(maybe);
+      } else {
+        finish(null);
+      }
+    }, 500);
   }
 
   function send(q) {
