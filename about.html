@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关于与留言 · AgentScope 智能体科普站</title>
+<meta name="description" content="了解 AgentScope 智能体科普站的建站思路、技术架构与维护方式，并留下你的想法。">
+<link rel="icon" href="static/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body data-page="about">
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">A</span>
+      <span>AgentScope <span class="brand-sub">/ agent.com</span></span>
+    </a>
+    <button class="nav-toggle" aria-label="菜单">☰</button>
+    <div class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="principle.html">原理讲解</a>
+      <a href="capability.html">能力拆解</a>
+      <a href="gallery.html">作品示例</a>
+      <a href="compare.html">效果对比</a>
+      <a href="notes.html">实验记录</a>
+      <a href="about.html">关于</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="section-sm">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:0">
+        <span class="kicker">About / 关于</span>
+        <h1 style="font-size:clamp(1.8rem,4.4vw,2.6rem)">关于这个站</h1>
+        <p>一个围绕智能体专题、面向课程展示、并且打算长期维护下去的中文科普站。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm" style="padding-top:20px">
+    <div class="wrap about-grid">
+      <div>
+        <div class="panel" style="margin-bottom:24px">
+          <h3>它想解决什么？</h3>
+          <p>生成式 AI 的课程成果往往散落在文件夹里，讲的人和看的人都很难一眼看清。本站把「智能体是什么、怎么运作、做过什么、效果如何」收进一个统一的叙事里：先讲原理，再拆能力，然后展示作品，最后用对照实验说明差别。</p>
+          <p>所有作品示例都来自本学期实验，没有额外重做——这既是对课程的归档，也是可现场演示的材料。</p>
+          <div class="fact-list">
+            <div class="fact"><b>14</b><span>件实验成果</span></div>
+            <div class="fact"><b>5</b><span>个内容板块</span></div>
+            <div class="fact"><b>4</b><span>类媒体形式</span></div>
+            <div class="fact"><b>agent.com</b><span>自有域名</span></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>技术架构</h3>
+          <p>纯静态站点：HTML + CSS + 原生 JavaScript，无构建步骤、无后端依赖。成果数据集中在 <code>data/entries.js</code>，由 <code>tools/export_seed.py</code> 从实验数据库脚本导出，内容与页面彻底分离。</p>
+          <p>点赞、评论、留言使用浏览器 localStorage 本地持久化——静态站不需要服务器也能有互动体验。换电脑后数据不会同步，但站点本身开箱即用。</p>
+          <p>配色沿用实验既定的蓝白色系：<span class="tag">主色 #1264D6</span> <span class="tag tag-cyan">浅蓝 #93C5FD</span> <span class="tag tag-green">背景 #F8FAFC</span></p>
+        </div>
+      </div>
+      <div>
+        <div class="panel" style="margin-bottom:24px">
+          <h3>留言板</h3>
+          <p style="margin-bottom:16px">看完有什么想法、建议或问题，欢迎留在这里。留言保存在你的浏览器中。</p>
+          <form class="msg-form" id="msg-form">
+            <input id="m-nick" placeholder="你的昵称" maxlength="30">
+            <input id="m-contact" placeholder="联系方式（可选）" maxlength="60">
+            <textarea id="m-content" placeholder="写下你的留言…" maxlength="600"></textarea>
+            <button class="btn btn-primary" type="submit">提交留言</button>
+          </form>
+        </div>
+        <div class="panel">
+          <h3>大家说</h3>
+          <div class="comment-list" id="msg-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        AgentScope
+        <p>生成式人工智能课程大作业 · 选题三「生成式 AI 科普专题站」，围绕智能体专题，作品均取自本学期实验成果。</p>
+      </div>
+      <div class="footer-links">
+        <div><h4>科普内容</h4><a href="principle.html">原理讲解</a><a href="capability.html">能力拆解</a><a href="compare.html">效果对比</a></div>
+        <div><h4>实验成果</h4><a href="gallery.html">作品示例</a><a href="notes.html">实验记录</a><a href="about.html">关于与留言</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AgentScope · 自有域名 agent.com</span>
+      <span class="palette">配色 <i class="sw" style="background:#1264D6"></i><i class="sw" style="background:#93C5FD"></i><i class="sw" style="background:#F8FAFC;border:1px solid #cbd5e1"></i></span>
+    </div>
+  </div>
+</footer>
+
+<script src="data/entries.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
