@@ -144,30 +144,96 @@
     </div>
   </section>
 
-  <!-- 附加：轻量对话区 -->
+  <!-- 附加：示例问答 + 提示词模板库 -->
   <section class="section-sm">
     <div class="wrap">
       <div class="section-head">
         <span class="kicker">CHAT / 继续聊聊</span>
-        <h2>看完演示，还有什么想问的？</h2>
-        <p>和小智聊两句——它熟悉本站内容，也能帮你算一算、查一查。同样是教学演示，回答基于本地知识库，不联网。</p>
+        <h2>看完演示，想聊得更深？</h2>
+        <p>下面有两个工具：<b>示例问答</b>用预设内容演示对话形态，<b>不接入任何模型</b>；<b>提示词模板库</b>帮你把问题写好，一键复制到你自己配置的 AI 对话入口继续深入。本站不保存、不索要任何 API 密钥。</p>
+      </div>
+
+      <!-- 提示词模板库 -->
+      <div class="prompt-lib">
+        <div class="prompt-lib-head">
+          <div>
+            <span class="kicker">Prompt Kit / 提示词模板库</span>
+            <h3>挑一个模板，带走去问真 AI</h3>
+          </div>
+          <div class="entry-config">
+            <label for="ai-entry">你的 AI 对话入口</label>
+            <div class="entry-row">
+              <input type="url" id="ai-entry" placeholder="粘贴网址，例如豆包 / 通义 / Kimi 的对话页">
+              <button class="btn btn-primary" id="entry-save">保存</button>
+            </div>
+            <div class="entry-presets">
+              <button data-url="https://www.doubao.com/chat/">豆包</button>
+              <button data-url="https://tongyi.aliyun.com/qianwen/">通义千问</button>
+              <button data-url="https://www.kimi.com/">Kimi</button>
+              <button data-url="https://chat.deepseek.com/">DeepSeek</button>
+            </div>
+            <span class="entry-status" id="entry-status">未设置入口——设置后，模板「去对话」会打开它并复制提示词</span>
+          </div>
+        </div>
+        <div class="prompt-grid" id="prompt-grid">
+          <div class="prompt-card">
+            <span class="prompt-tag">概念入门</span>
+            <h4>用高中生能听懂的话解释智能体</h4>
+            <p class="prompt-text">用高中生能听懂的话解释什么是 AI 智能体，举一个生活里的例子，并说明它和普通聊天机器人的区别。控制在 300 字以内。</p>
+            <div class="prompt-actions"><button class="prompt-copy">复制提示词</button><button class="prompt-go">去对话 ↗</button></div>
+          </div>
+          <div class="prompt-card">
+            <span class="prompt-tag">原理讲解</span>
+            <h4>讲清 ReAct 循环</h4>
+            <p class="prompt-text">请用「思考—行动—观察」的循环，详细讲解 ReAct 框架，并用「帮我订明天去上海的车票」这个任务完整走一遍每一步。指出哪几步体现了工具调用。</p>
+            <div class="prompt-actions"><button class="prompt-copy">复制提示词</button><button class="prompt-go">去对话 ↗</button></div>
+          </div>
+          <div class="prompt-card">
+            <span class="prompt-tag">能力拆解</span>
+            <h4>拆解智能体的四层结构</h4>
+            <p class="prompt-text">把智能体拆成模型、工具、记忆、执行四层，每层给一个具体例子，最后说明这四层如何配合让智能体从「会聊天」走到「会做事」。</p>
+            <div class="prompt-actions"><button class="prompt-copy">复制提示词</button><button class="prompt-go">去对话 ↗</button></div>
+          </div>
+          <div class="prompt-card">
+            <span class="prompt-tag">伦理思辨</span>
+            <h4>AI 生成与人工审校</h4>
+            <p class="prompt-text">围绕「AI 生成 + 人工审校」写一段 200 字的观点陈述：AI 能快速搭框架，但为什么最终效果仍要人工把关？举语音克隆和老照片修复两个例子。</p>
+            <div class="prompt-actions"><button class="prompt-copy">复制提示词</button><button class="prompt-go">去对话 ↗</button></div>
+          </div>
+          <div class="prompt-card">
+            <span class="prompt-tag">对照实验</span>
+            <h4>设计一组提示词对比</h4>
+            <p class="prompt-text">我要做一个「单轮提示 vs 智能体」的对照实验。请帮我设计 3 组任务，每组给出普通提示词和智能体式任务描述各一版，并说明对比时要观察什么。</p>
+            <div class="prompt-actions"><button class="prompt-copy">复制提示词</button><button class="prompt-go">去对话 ↗</button></div>
+          </div>
+          <div class="prompt-card">
+            <span class="prompt-tag">站点策划</span>
+            <h4>给科普站写一段导语</h4>
+            <p class="prompt-text">我在做一个面向老师和同学的智能体科普站，请你写一段 200 字的首页导语，要求通俗、有吸引力，突出「所有案例都来自本学期真实实验」。</p>
+            <div class="prompt-actions"><button class="prompt-copy">复制提示词</button><button class="prompt-go">去对话 ↗</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 示例问答（明确标注未接入模型） -->
+      <div class="demo-notice">
+        <b>⚠ 示例问答 · 未接入模型</b>
+        <p>下面的对话由本地预设规则生成，是<b>示例数据</b>，不是真正的 AI 模型回复。想获得真实、开放的回答，请用上面的提示词模板去你自己的 AI 对话入口。</p>
       </div>
       <div class="mini-chat">
         <div class="mini-chat-quick">
-          <span class="mini-chat-quick-title">试试问：</span>
+          <span class="mini-chat-quick-title">示例问题（预设回答）：</span>
           <button class="quick-q">智能体是什么？</button>
           <button class="quick-q">和聊天机器人有啥区别？</button>
           <button class="quick-q">帮我算 200 元打 85 折</button>
-          <button class="quick-q">北京今天天气怎么样？</button>
-          <button class="quick-q">100 美元等于多少人民币？</button>
           <button class="quick-q">有哪些实验作品？</button>
         </div>
         <div class="mini-chat-window">
-          <div class="mini-chat-head"><span class="chat-dot"></span> 小智 · 在线 <button class="chat-clear" id="chat-clear">↺ 清空</button></div>
+          <div class="mini-chat-head"><span class="chat-dot"></span> 示例助手 · 未接入模型 <button class="chat-clear" id="chat-clear">↺ 清空</button></div>
           <div class="mini-chat-messages" id="chat-messages" aria-live="polite"></div>
           <div class="chat-typing" id="chat-typing" hidden><span></span><span></span><span></span></div>
           <form class="chat-input-row" id="chat-form">
-            <input type="text" id="chat-input" placeholder="输入问题，回车发送…" autocomplete="off">
+            <input type="text" id="chat-input" placeholder="输入问题，回车发送（示例回答）…" autocomplete="off">
             <button type="submit" class="chat-send">发送 ➤</button>
           </form>
         </div>
