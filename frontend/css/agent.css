@@ -1,0 +1,181 @@
+/* ============================================================
+   AgentScope · 体验智能体（ReAct 循环演示）页面样式
+   基于 main.css 配色变量
+   ============================================================ */
+
+.agent-layout { display: grid; grid-template-columns: 340px 1fr; gap: 28px; align-items: start; }
+
+/* ---------- 左侧面板 ---------- */
+.agent-panel {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 24px; box-shadow: var(--shadow); position: sticky; top: 90px;
+}
+.agent-panel-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+.agent-panel-no { font-family: Georgia, serif; font-size: 1.6rem; font-weight: 700; color: var(--primary-light); line-height: 1; }
+.agent-panel-head h2 { font-size: 1.2rem; }
+.agent-hint { color: var(--ink-soft); font-size: .88rem; line-height: 1.7; margin-bottom: 16px; }
+
+.task-presets { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+.task-chip {
+  text-align: left; padding: 10px 13px; border: 1px solid var(--line); border-radius: 9px;
+  background: var(--bg); color: var(--ink); font-family: var(--font); font-size: .9rem;
+  cursor: pointer; transition: all .18s;
+}
+.task-chip:hover { border-color: var(--primary-light); }
+.task-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 700; }
+
+.agent-input-label { display: block; font-size: .82rem; font-weight: 700; color: var(--ink-soft); margin-bottom: 7px; }
+#task-input {
+  width: 100%; padding: 10px 13px; border: 1px solid var(--line); border-radius: 9px;
+  font-family: var(--font); font-size: .88rem; resize: vertical; background: #fff; color: var(--ink);
+}
+#task-input:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(94,234,212,.25); }
+
+.agent-controls { display: flex; gap: 10px; margin: 16px 0; }
+.agent-controls .btn { flex: 1; text-align: center; }
+.agent-speed { display: flex; align-items: center; gap: 10px; font-size: .8rem; color: var(--ink-soft); margin-bottom: 16px; }
+.agent-speed label { white-space: nowrap; }
+.agent-speed input { flex: 1; accent-color: var(--primary); }
+.agent-speed span { white-space: nowrap; min-width: 62px; text-align: right; }
+
+.agent-notice { background: var(--bg); border-left: 3px solid var(--primary-light); padding: 12px 14px; border-radius: 0 8px 8px 0; }
+.agent-notice b { font-size: .82rem; color: var(--primary-dark); }
+.agent-notice p { font-size: .78rem; color: var(--ink-soft); line-height: 1.6; margin-top: 4px; }
+
+/* ---------- 右侧舞台 ---------- */
+.agent-stage {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 24px; box-shadow: var(--shadow); min-height: 520px;
+}
+.stage-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.stage-head > div:first-child { display: flex; align-items: baseline; gap: 12px; }
+.stage-head h2 { font-size: 1.2rem; }
+.stage-progress { display: flex; align-items: center; gap: 10px; font-size: .8rem; color: var(--ink-muted); }
+.progress-bar { width: 120px; height: 6px; background: var(--bg); border-radius: 999px; overflow: hidden; }
+#progress-fill { height: 100%; width: 0; background: var(--primary); border-radius: 999px; transition: width .35s; }
+
+.react-legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: .76rem; color: var(--ink-soft); padding: 10px 0 16px; border-bottom: 1px solid var(--line); }
+.react-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.react-legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.dot-thought { background: #7c3aed; }
+.dot-action { background: var(--primary); }
+.dot-observation { background: #d97706; }
+.dot-final { background: #059669; }
+
+/* 时间线 */
+.react-timeline { padding: 18px 0; min-height: 330px; }
+.react-empty { text-align: center; padding: 70px 20px; color: var(--ink-muted); }
+.react-empty-icon { font-size: 3rem; color: var(--primary-light); margin-bottom: 12px; }
+.react-empty p { font-size: 1rem; color: var(--ink-soft); font-weight: 700; margin-bottom: 6px; }
+.react-empty span { font-size: .82rem; }
+
+.step {
+  display: grid; grid-template-columns: 42px 1fr; gap: 14px; margin-bottom: 14px;
+  animation: stepIn .4s ease both;
+}
+@keyframes stepIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.step-marker {
+  width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+  font-family: Georgia, serif; font-weight: 700; color: #fff; font-size: .9rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,.1);
+}
+.step-body { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 13px 16px; }
+.step-label { font-size: .74rem; font-weight: 800; letter-spacing: .5px; margin-bottom: 5px; text-transform: uppercase; }
+.step-text { color: var(--ink); font-size: .92rem; line-height: 1.65; }
+.step-tool { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 5px 11px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: .8rem; color: var(--primary-dark); font-weight: 700; }
+
+.step.thought .step-marker { background: #7c3aed; }
+.step.thought .step-label { color: #7c3aed; }
+.step.action .step-marker { background: var(--primary); }
+.step.action .step-label { color: var(--primary); }
+.step.observation .step-marker { background: #d97706; }
+.step.observation .step-label { color: #d97706; }
+.step.final .step-marker { background: #059669; }
+.step.final .step-label { color: #059669; }
+.step.final .step-body { background: #ecfdf5; border-color: #a7f3d0; }
+
+.stage-actions { display: flex; gap: 10px; border-top: 1px solid var(--line); padding-top: 16px; }
+.stage-actions .btn:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ---------- 原理对照 ---------- */
+.agent-explain { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 22px; }
+.explain-card { background: var(--surface); border: 1px solid var(--line); border-top-width: 4px; border-radius: 10px; padding: 18px; }
+.explain-card.thought { border-top-color: #7c3aed; }
+.explain-card.action { border-top-color: var(--primary); }
+.explain-card.observation { border-top-color: #d97706; }
+.explain-card.final { border-top-color: #059669; }
+.explain-step { font-size: .72rem; font-weight: 800; letter-spacing: 1px; color: var(--ink-muted); text-transform: uppercase; }
+.explain-card h3 { font-size: 1rem; margin: 8px 0; }
+.explain-card p { font-size: .84rem; color: var(--ink-soft); line-height: 1.7; }
+
+@media (max-width: 900px) {
+  .agent-layout { grid-template-columns: 1fr; }
+  .agent-panel { position: static; }
+  .agent-explain { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .agent-explain { grid-template-columns: 1fr; }
+  .stage-head { align-items: flex-start; }
+}
+
+
+/* ============================================================
+   附加：轻量对话区（17:54 版）
+   ============================================================ */
+.mini-chat { display: grid; grid-template-columns: 1fr 1.5fr; gap: 20px; align-items: start; }
+.mini-chat-quick {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 20px; box-shadow: var(--shadow);
+}
+.mini-chat-quick-title { display: block; font-size: .82rem; font-weight: 800; color: var(--ink-soft); margin-bottom: 12px; }
+.quick-q {
+  display: inline-block; margin: 0 7px 8px 0; padding: 7px 12px; border: 1px solid var(--line);
+  border-radius: 999px; background: var(--bg); font-family: var(--font); font-size: .8rem;
+  color: var(--ink); cursor: pointer; transition: all .18s;
+}
+.quick-q:hover { border-color: var(--primary); color: var(--primary); background: #ecfdf5; }
+
+.mini-chat-window {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; height: 420px;
+}
+.mini-chat-head {
+  display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line);
+  background: var(--bg); font-size: .88rem; font-weight: 700;
+}
+.chat-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; display: inline-block; box-shadow: 0 0 0 3px rgba(16,185,129,.18); }
+.chat-clear { margin-left: auto; border: 0; background: transparent; color: var(--ink-muted); font-family: var(--font); font-size: .78rem; cursor: pointer; padding: 5px 8px; border-radius: 7px; }
+.chat-clear:hover { background: #e2e8f0; color: var(--ink); }
+.mini-chat-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+
+.msg { display: flex; gap: 9px; max-width: 88%; animation: msgIn .3s ease both; }
+@keyframes msgIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.msg.user { align-self: flex-end; flex-direction: row-reverse; }
+.msg-avatar { width: 30px; height: 30px; flex: 0 0 30px; border-radius: 9px; display: grid; place-items: center; font-size: .78rem; font-weight: 800; color: #fff; }
+.msg.bot .msg-avatar { background: linear-gradient(135deg, var(--primary), #14b8a6); }
+.msg.user .msg-avatar { background: #94a3b8; }
+.msg-bubble {
+  padding: 9px 13px; border-radius: 12px; font-size: .86rem; line-height: 1.65;
+  background: var(--bg); border: 1px solid var(--line); color: var(--ink);
+  word-break: break-word; white-space: pre-wrap;
+}
+.msg.user .msg-bubble { background: var(--primary); color: #fff; border-color: var(--primary); }
+.tool-card { margin-top: 8px; background: #fff; border: 1px solid var(--primary-light); border-radius: 8px; padding: 8px 10px; font-size: .78rem; }
+.tool-card .tool-title { color: var(--primary); font-weight: 800; margin-bottom: 4px; }
+.tool-card .tool-code { font-family: ui-monospace, Consolas, monospace; font-size: .74rem; color: var(--ink-soft); background: var(--bg); padding: 5px 8px; border-radius: 5px; }
+.tool-card .tool-result { margin-top: 5px; color: var(--ink); }
+
+.chat-typing { display: flex; gap: 5px; padding: 0 0 8px 39px; }
+.chat-typing span { width: 7px; height: 7px; border-radius: 50%; background: var(--primary-light); animation: bounce 1.2s infinite; }
+.chat-typing span:nth-child(2) { animation-delay: .18s; }
+.chat-typing span:nth-child(3) { animation-delay: .36s; }
+@keyframes bounce { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-6px); } }
+
+.chat-input-row { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); background: var(--bg); }
+#chat-input { flex: 1; padding: 9px 12px; border: 1px solid var(--line); border-radius: 999px; font-family: var(--font); font-size: .86rem; background: #fff; color: var(--ink); min-width: 0; }
+#chat-input:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(94,234,212,.25); }
+.chat-send { padding: 9px 17px; border: 0; border-radius: 999px; background: var(--primary); color: #fff; font-family: var(--font); font-weight: 700; font-size: .84rem; cursor: pointer; white-space: nowrap; }
+.chat-send:hover { background: var(--primary-dark); }
+
+@media (max-width: 900px) { .mini-chat { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .mini-chat-window { height: 460px; } }
