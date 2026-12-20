@@ -89,78 +89,29 @@
     {
       test: function (q) { return /天气|带伞|下雨|降雨|气温|穿什么/.test(q); },
       call: function (q) {
-        // 从问题里提取城市：优先常见城市名，其次「XX的天气」
-        var CITY_NAMES = ["北京", "上海", "广州", "深圳", "杭州", "成都", "武汉", "西安", "南京", "重庆", "苏州", "天津", "长沙", "青岛"];
-        var city = null;
-        for (var i = 0; i < CITY_NAMES.length; i++) {
-          if (q.indexOf(CITY_NAMES[i]) !== -1) { city = CITY_NAMES[i]; break; }
-        }
-        if (!city) {
-          var m = q.match(/([\u4e00-\u9fa5]{2,3})的?天气/);
-          city = m ? m[1] : "北京";
-        }
-        var code = 'weather(city="' + city + '")';
-        // 真实调用云函数；失败则降级到演示数据
-        return fetch("/api/weather?city=" + encodeURIComponent(city), { headers: { Accept: "application/json" } })
-          .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-          .then(function (d) {
-            if (d.error) throw new Error(d.error);
-            var umbrella = (d.precipProbability != null && d.precipProbability >= 40) || /雨/.test(d.weather);
-            var tip = umbrella ? "建议带伞 ☂️" : "不用带伞，天气不错 ☀️";
-            return {
-              name: "天气查询（实时）",
-              code: code,
-              result: d.city + " " + d.time + "：" + d.weather + "，" + d.temperature + "℃" +
-                (d.precipProbability != null ? "，降水概率 " + d.precipProbability + "%" : ""),
-              answer: tip + "。\n\n" + d.city + "当前" + d.weather + "，气温 " + d.temperature +
-                "℃" + (d.minTemp != null ? "（今日 " + d.minTemp + "～" + d.maxTemp + "℃）" : "") +
-                (d.precipProbability != null ? "，降水概率约 " + d.precipProbability + "%" : "") +
-                "。\n\n数据来源：" + d.source + "（实时，缓存 10 分钟）。",
-              live: true
-            };
-          })
-          .catch(function () {
-            return {
-              name: "天气查询（演示）",
-              code: code,
-              result: "实时服务未连接，显示演示数据。",
-              answer: "我试着查了实时天气，但当前站点没有部署云函数（GitHub Pages 静态版）。\n\n在 Vercel 部署并启用 /api/weather 后，这里会显示真实天气。演示数据：北京今天多云，带把伞更稳妥。",
-              live: false
-            };
-          });
+        // 示例数据（未接入模型/API）：仅演示工具调用形态
+        return {
+          name: "天气查询（示例数据）",
+          code: 'weather(city="北京")',
+          result: "北京今天多云转小雨，降水概率 70%，18–24℃。",
+          answer: "建议带伞 ☂️（示例回答）。\n\n这是一段预设的示例数据，用来演示智能体「调用工具→读结果→给建议」的过程，并未接入真实天气 API，也不是模型生成的回复。\n\n想要真实天气，请把上面的提示词模板复制到你自己的 AI 对话入口。",
+          live: false
+        };
       }
     },
     {
       test: function (q) { return /汇率|换算|多少人民币|美元|欧元|日元|exchange|兑换/.test(q); },
       call: function (q) {
-        var from = /欧元/.test(q) ? "EUR" : /日元/.test(q) ? "JPY" : /美元/.test(q) ? "USD" :
-          (q.match(/\b(USD|EUR|JPY|GBP|HKD)\b/i) || [,"USD"])[1].toUpperCase();
-        var to = /人民币|元/.test(q) ? "CNY" : "CNY";
+        var from = /欧元/.test(q) ? "EUR" : /日元/.test(q) ? "JPY" : /美元/.test(q) ? "USD" : "USD";
         var num = q.match(/([0-9]+(?:\.[0-9]+)?)/);
         var amount = num ? parseFloat(num[1]) : 100;
-        var code = 'exchange(from="' + from + '", to="' + to + '")';
-        return fetch("/api/exchange?from=" + from + "&to=" + to, { headers: { Accept: "application/json" } })
-          .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-          .then(function (d) {
-            if (d.error) throw new Error(d.error);
-            var converted = Math.round(amount * d.rate * 100) / 100;
-            return {
-              name: "汇率查询（实时）",
-              code: code,
-              result: "1 " + from + " = " + d.rate + " " + to + "（" + d.date + "）",
-              answer: "按最新汇率：" + amount + " " + from + " ≈ 「" + converted + " " + to + "」。\n\n1 " + from + " = " + d.rate + " " + to + "，数据日期 " + d.date + "，来源 " + d.source + "。",
-              live: true
-            };
-          })
-          .catch(function () {
-            return {
-              name: "汇率查询（演示）",
-              code: code,
-              result: "实时服务未连接，显示演示数据。",
-              answer: "实时汇率需要Vercel云函数支持（GitHub Pages 静态版没有）。\n\n部署后这里会显示真实汇率。演示：100 美元 ≈ 670 元人民币。",
-              live: false
-            };
-          });
+        return {
+          name: "汇率查询（示例数据）",
+          code: 'exchange(from="' + from + '", to="CNY")',
+          result: "1 " + from + " = 6.70 CNY（示例汇率）",
+          answer: "示例回答：" + amount + " " + from + " ≈ 「" + Math.round(amount * 6.7 * 100) / 100 + " 元人民币」。\n\n这是预设的示例数据（未接入实时汇率 API）。需要真实汇率请到你的 AI 对话入口查询。",
+          live: false
+        };
       }
     }
   ];
@@ -252,7 +203,80 @@
   });
 
   function welcome() {
-    addMessage("bot", "你好，我是小智 👋\n\n关于智能体的问题尽管问我，我也能帮你算一算、查一查。");
+    addMessage("bot", "你好，我是示例助手 👋\n\n我的回答来自本地预设规则，是示例数据、未接入模型。你可以问我智能体的概念，或试试上面的提示词模板去真实 AI 那里深入。");
   }
   welcome();
+
+  /* ---------- 提示词模板库：入口配置 + 复制 + 跳转 ---------- */
+  var ENTRY_KEY = "as_ai_entry";
+  var entryInput = byId("ai-entry");
+  var entryStatus = byId("entry-status");
+
+  function loadEntry() {
+    try { return localStorage.getItem(ENTRY_KEY) || ""; } catch (e) { return ""; }
+  }
+  function saveEntry(url) {
+    try { localStorage.setItem(ENTRY_KEY, url); } catch (e) {}
+  }
+  function refreshEntryUI() {
+    var url = loadEntry();
+    if (url) {
+      if (entryInput) entryInput.value = url;
+      if (entryStatus) { entryStatus.textContent = "已设置：" + url + "（点模板的「去对话」会打开它）"; entryStatus.className = "entry-status ok"; }
+    } else if (entryStatus) {
+      entryStatus.textContent = "未设置入口——设置后，模板「去对话」会打开它并复制提示词";
+      entryStatus.className = "entry-status";
+    }
+  }
+  var btnSave = byId("entry-save");
+  if (btnSave) btnSave.addEventListener("click", function () {
+    var v = (entryInput.value || "").trim();
+    if (!v) { toast("请先粘贴你的 AI 对话入口网址"); return; }
+    if (!/^https?:\/\//i.test(v)) v = "https://" + v;
+    saveEntry(v); refreshEntryUI();
+    toast("已保存入口 ✓ 点模板的「去对话」会打开它并复制提示词");
+  });
+  document.querySelectorAll(".entry-presets button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (entryInput) entryInput.value = b.getAttribute("data-url");
+    });
+  });
+  refreshEntryUI();
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; });
+    }
+    // 降级：textarea + execCommand
+    return new Promise(function (resolve) {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { resolve(document.execCommand("copy")); } catch (e) { resolve(false); }
+      document.body.removeChild(ta);
+    });
+  }
+  function toast(msg) {
+    var t = document.createElement("div");
+    t.className = "copy-toast"; t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(function () { t.classList.add("show"); }, 10);
+    setTimeout(function () { t.classList.remove("show"); setTimeout(function () { t.remove(); }, 300); }, 1800);
+  }
+  document.querySelectorAll(".prompt-card").forEach(function (card) {
+    var text = (card.querySelector(".prompt-text") || {}).textContent || "";
+    var copyBtn = card.querySelector(".prompt-copy");
+    var goBtn = card.querySelector(".prompt-go");
+    if (copyBtn) copyBtn.addEventListener("click", function () {
+      copyText(text).then(function (ok) { toast(ok ? "提示词已复制 ✓" : "复制失败，请手动选中"); });
+    });
+    if (goBtn) goBtn.addEventListener("click", function () {
+      var url = loadEntry();
+      copyText(text).then(function () {
+        if (!url) { toast("请先设置 AI 入口；提示词已复制，可手动粘贴到任意 AI"); return; }
+        toast("提示词已复制，正在打开你的 AI 入口");
+        window.open(url, "_blank", "noopener");
+      });
+    });
+  });
 })();
