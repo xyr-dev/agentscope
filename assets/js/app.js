@@ -270,7 +270,17 @@
       '<span class="tag tag-amber">' + (e.read_min || 3) + ' 分钟阅读</span>';
 
     var body = byId('d-body');
-    if (e.detail_html) body.innerHTML = e.detail_html;
+    if (e.detail_html) {
+      body.innerHTML = e.detail_html;
+      // 正文内嵌图片：把 img 的 alt 写成父 p 的 data-cap，供 CSS 显示为图注
+      Array.prototype.forEach.call(body.querySelectorAll('p > img'), function (img) {
+        var p = img.parentNode;
+        if (img.getAttribute('alt')) p.setAttribute('data-cap', img.getAttribute('alt'));
+        // 清掉内联网页截图自带的行内样式，统一由 CSS 控制
+        p.removeAttribute('style');
+        img.removeAttribute('style');
+      });
+    }
 
     // 按 media_type 分支渲染媒体
     var media = byId('d-media');
