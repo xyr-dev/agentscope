@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<base href="../">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>管理后台登录 · AgentScope</title>
+<meta name="description" content="AgentScope 科普站管理后台登录。">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="frontend/css/main.css">
+<link rel="stylesheet" href="frontend/css/admin.css">
+</head>
+<body data-page="login">
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="pages/index.html">
+      <span class="brand-mark">A</span>
+      <span>AgentScope <span class="brand-sub">/ agent.com</span></span>
+    </a>
+    <button class="nav-toggle" aria-label="菜单">☰</button>
+    <div class="nav-links">
+      <a href="pages/index.html">首页</a>
+      <a href="pages/principle.html">原理讲解</a>
+      <a href="pages/capability.html">能力拆解</a>
+      <a href="pages/gallery.html">作品示例</a>
+      <a href="pages/compare.html">效果对比</a>
+      <a href="pages/agent.html">体验智能体</a>
+      <a href="pages/notes.html">实验记录</a>
+      <a href="pages/about.html">关于</a>
+      <a href="pages/login.html">管理后台</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-mark">A</div>
+      <h1>管理后台</h1>
+      <p class="login-sub">AgentScope · 智能体科普站</p>
+
+      <form id="login-form">
+        <label for="lg-user">用户名</label>
+        <input type="text" id="lg-user" value="admin" autocomplete="username">
+        <label for="lg-pass">密码</label>
+        <input type="password" id="lg-pass" value="demo123" autocomplete="current-password">
+        <label class="login-remember"><input type="checkbox" id="lg-remember"> 记住我</label>
+        <button type="submit" class="btn btn-primary login-btn">登录 →</button>
+        <div class="login-error" id="login-error" hidden>用户名或密码错误</div>
+      </form>
+
+      <div class="login-hint">账号：<code>admin</code>　密码：<code>demo123</code></div>
+      <a class="login-back" href="pages/index.html">← 返回首页</a>
+    </div>
+  </div>
+</main>
+
+<script src="backend/admin.js"></script>
+</body>
+</html>
