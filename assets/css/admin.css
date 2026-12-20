@@ -74,15 +74,14 @@
 .admin-msg-item p { font-size: .88rem; color: var(--ink); line-height: 1.6; }
 .admin-empty { color: var(--ink-muted); font-size: .86rem; padding: 20px; text-align: center; }
 
-/* ---------- 编辑弹窗 ---------- */
-.modal-mask { position: fixed; inset: 0; background: rgba(10,31,29,.55); display: grid; place-items: center; z-index: 1000; padding: 20px; }
-.modal { width: 100%; max-width: 520px; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow-lg); padding: 24px; }
-.modal h3 { font-size: 1.2rem; margin-bottom: 16px; }
-.modal label { display: block; font-size: .82rem; font-weight: 700; color: var(--ink-soft); margin-bottom: 12px; }
-.modal input, .modal textarea, .modal select { width: 100%; margin-top: 6px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; font-family: var(--font); font-size: .88rem; background: #fff; color: var(--ink); }
-.modal input:focus, .modal textarea:focus, .modal select:focus { outline: none; border-color: var(--primary-light); }
-.modal-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+/* ---------- 内嵌编辑表单（替代弹窗） ---------- */
+.inline-form { background: var(--bg); border: 1px solid var(--primary-light); border-radius: 10px; padding: 18px; margin-bottom: 18px; }
+.inline-form h3 { font-size: 1.05rem; margin-bottom: 14px; color: var(--primary-dark); }
+.inline-form label { display: block; font-size: .82rem; font-weight: 700; color: var(--ink-soft); margin-bottom: 12px; }
+.inline-form input, .inline-form textarea, .inline-form select { width: 100%; margin-top: 6px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; font-family: var(--font); font-size: .88rem; background: #fff; color: var(--ink); }
+.inline-form input:focus, .inline-form textarea:focus, .inline-form select:focus { outline: none; border-color: var(--primary-light); }
+.inline-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.inline-form-actions { display: flex; justify-content: flex-end; gap: 10px; }
 
 @media (max-width: 900px) {
   .admin-wrap { grid-template-columns: 1fr; }
@@ -90,5 +89,5 @@
   .admin-nav { flex-direction: row; }
 }
 @media (max-width: 560px) {
-  .modal-row { grid-template-columns: 1fr; }
+  .inline-form-row { grid-template-columns: 1fr; }
 }
