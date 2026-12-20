@@ -1,6 +1,6 @@
 /* ============================================================
    AgentScope 智能体科普站 · 全站样式
-   主色 #0F766E / 浅青 #5EEAD4 / 背景 #F0FDFA（青绿·竹青色系）
+   主色 #0F766E / 浅青 #5EEAD4 / 背景 #E8F3F0（青绿·竹青色系）
    风格：浅色蓝白页面 + 深色科技图卡
    ============================================================ */
 
@@ -8,7 +8,7 @@
   --primary: #0f766e;
   --primary-dark: #0b5f57;
   --primary-light: #5eead4;
-  --bg: #f0fdfa;
+  --bg: #e8f3f0;
   --surface: #ffffff;
   --ink: #0f172a;
   --ink-soft: #475569;
@@ -46,7 +46,7 @@ img { max-width: 100%; display: block; }
 /* ---------------- 顶部导航 ---------------- */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(240, 253, 250, 0.92);
+  background: rgba(232, 243, 240, 0.92);
   backdrop-filter: saturate(160%) blur(14px);
   border-bottom: 1px solid var(--line);
 }
