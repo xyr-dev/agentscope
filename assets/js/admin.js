@@ -122,10 +122,10 @@
       byId("f-summary").value = e ? e.summary : "";
       byId("f-type").value = e ? e.media_type : "image";
       byId("f-slug").value = e ? e.slug : "gallery";
-      byId("edit-modal").hidden = false;
+      byId("edit-form").hidden = false;
     }
     byId("add-work").addEventListener("click", function () { openModal(null); });
-    byId("modal-cancel").addEventListener("click", function () { byId("edit-modal").hidden = true; });
+    byId("modal-cancel").addEventListener("click", function () { byId("edit-form").hidden = true; });
     byId("modal-save").addEventListener("click", function () {
       var title = byId("f-title").value.trim();
       if (!title) { alert("请填写标题"); return; }
@@ -141,7 +141,7 @@
         list.push(Object.assign({ entry_id: maxId + 1, cover_path: "static/img/cover-general.jpg", read_min: 3 }, data));
       }
       lsSet(WORKS_KEY, list);
-      byId("edit-modal").hidden = true;
+      byId("edit-form").hidden = true;
       renderWorks();
       byId("work-tip").textContent = "已保存（仅本机演示），不影响线上真实数据";
     });
