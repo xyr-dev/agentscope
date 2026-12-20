@@ -194,6 +194,21 @@ img { max-width: 100%; display: block; }
 .article li::before { content: ""; position: absolute; left: 2px; top: 11px; width: 7px; height: 7px; border-radius: 50%; background: var(--primary-light); }
 .article b { color: var(--ink); }
 .article blockquote { border-left: 4px solid var(--primary); background: #ecfdf5; padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 20px 0; color: var(--primary-dark); font-weight: 600; }
+
+/* 正文内嵌图片：卡片化 + 用 alt 作为图注，让截图一眼可辨 */
+.article p:has(> img) {
+  position: relative; display: block; margin: 20px 0;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  padding: 14px 14px 40px; box-shadow: var(--shadow); overflow: hidden;
+}
+.article p:has(> img) img {
+  width: 100%; max-width: 100%; border-radius: 8px; box-shadow: none;
+  border: 1px solid var(--line); display: block;
+}
+.article p:has(> img)::after {
+  content: "图 · " attr(data-cap); position: absolute; left: 14px; bottom: 10px;
+  font-size: .78rem; font-weight: 700; color: var(--primary);
+}
 .media-block { margin: 22px 0; border-radius: var(--radius-sm); overflow: hidden; background: var(--tech-bg); }
 .media-block img { width: 100%; }
 .media-block video, .media-block audio { width: 100%; display: block; }
