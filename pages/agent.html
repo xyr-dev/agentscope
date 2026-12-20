@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<base href="../">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>体验智能体 · AgentScope 智能体科普站</title>
+<meta name="description" content="亲手跑一遍 ReAct 循环：输入任务，看智能体如何思考、调用工具、观察结果并给出回答。">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="frontend/css/main.css">
+<link rel="stylesheet" href="frontend/css/agent.css">
+</head>
+<body data-page="agent">
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="pages/index.html">
+      <span class="brand-mark">A</span>
+      <span>AgentScope <span class="brand-sub">/ agent.com</span></span>
+    </a>
+    <button class="nav-toggle" aria-label="菜单">☰</button>
+    <div class="nav-links">
+      <a href="pages/index.html">首页</a>
+      <a href="pages/principle.html">原理讲解</a>
+      <a href="pages/capability.html">能力拆解</a>
+      <a href="pages/gallery.html">作品示例</a>
+      <a href="pages/compare.html">效果对比</a>
+      <a href="pages/agent.html">体验智能体</a>
+      <a href="pages/notes.html">实验记录</a>
+      <a href="pages/about.html">关于</a>
+      <a href="pages/login.html">管理后台</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="section-sm">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:0">
+        <span class="kicker">TRY IT / 动手体验</span>
+        <h1 style="font-size:clamp(1.8rem,4.4vw,2.6rem)">亲手跑一遍 ReAct 循环</h1>
+        <p>选一个任务，看智能体如何「思考 → 调用工具 → 观察结果 → 再思考」，一步步走到答案。这不是真联网的 AI，而是把智能体的工作过程可视化出来，帮你看懂它到底在做什么。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm" style="padding-top:20px">
+    <div class="wrap agent-layout">
+
+      <!-- 左侧：任务输入 -->
+      <aside class="agent-panel">
+        <div class="agent-panel-head">
+          <span class="agent-panel-no">01</span>
+          <h2>给它一个任务</h2>
+        </div>
+        <p class="agent-hint">点选一个示例任务，或自己输入一句，看看智能体怎么处理。</p>
+        <div class="task-presets" id="task-presets">
+          <button class="task-chip active" data-task="weather">🌤️ 今天需要带伞吗？</button>
+          <button class="task-chip" data-task="ticket">🎫 帮我订明天去上海的车票</button>
+          <button class="task-chip" data-task="calc">🧮 算一下 15% 折扣后的价格</button>
+          <button class="task-chip" data-task="restaurant">🍜 推荐附近一家评分高的餐厅</button>
+        </div>
+        <label class="agent-input-label" for="task-input">自定义任务</label>
+        <textarea id="task-input" rows="3" placeholder="例如：帮我查一下明天北京的天气，再决定穿什么"></textarea>
+        <div class="agent-controls">
+          <button class="btn btn-primary" id="btn-start">▶ 开始演示</button>
+          <button class="btn btn-ghost" id="btn-reset">↺ 重置</button>
+        </div>
+        <div class="agent-speed">
+          <label for="speed">播放速度</label>
+          <input type="range" id="speed" min="500" max="2500" step="500" value="1500">
+          <span id="speed-label">1.5 秒/步</span>
+        </div>
+        <div class="agent-notice">
+          <b>说明</b>
+          <p>这是教学演示：任务与工具返回均为预设内容，用来展示 ReAct 的推理结构，不会真的联网查询或下单。</p>
+        </div>
+      </aside>
+
+      <!-- 右侧：推理过程 -->
+      <div class="agent-stage">
+        <div class="stage-head">
+          <div>
+            <span class="agent-panel-no">02</span>
+            <h2>观察它的推理过程</h2>
+          </div>
+          <div class="stage-progress">
+            <span id="step-counter">0 / 0 步</span>
+            <div class="progress-bar"><div id="progress-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="react-legend">
+          <span><i class="dot-thought"></i>Thought 思考</span>
+          <span><i class="dot-action"></i>Action 行动</span>
+          <span><i class="dot-observation"></i>Observation 观察</span>
+          <span><i class="dot-final"></i>Final 回答</span>
+        </div>
+
+        <div class="react-timeline" id="react-timeline">
+          <div class="react-empty" id="react-empty">
+            <div class="react-empty-icon">◇</div>
+            <p>选好任务后点「开始演示」</p>
+            <span>智能体的每一步思考都会显示在这里</span>
+          </div>
+        </div>
+
+        <div class="stage-actions">
+          <button class="btn btn-ghost" id="btn-next" disabled>下一步 →</button>
+          <button class="btn btn-ghost" id="btn-auto" disabled>⏵ 自动播放</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 原理对照 -->
+  <section class="section-sm">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Why / 为什么这样设计</span>
+        <h2>你刚才看到的，就是智能体的核心循环</h2>
+      </div>
+      <div class="agent-explain">
+        <div class="explain-card thought">
+          <span class="explain-step">Thought</span>
+          <h3>思考：先想再动手</h3>
+          <p>智能体不会直接回答，而是先判断「要完成这个任务，我现在该做什么」。这一步把大目标拆成可执行的小步骤。</p>
+        </div>
+        <div class="explain-card action">
+          <span class="explain-step">Action</span>
+          <h3>行动：调用工具</h3>
+          <p>光有语言模型不够。智能体通过调用搜索、计算器、数据库等工具，获得模型本身没有的能力和信息。</p>
+        </div>
+        <div class="explain-card observation">
+          <span class="explain-step">Observation</span>
+          <h3>观察：读取结果</h3>
+          <p>工具返回的结果被读回智能体，成为下一步思考的依据。这就是「观察」，让智能体能根据真实反馈调整策略。</p>
+        </div>
+        <div class="explain-card final">
+          <span class="explain-step">Loop → Final</span>
+          <h3>循环直到能回答</h3>
+          <p>「思考—行动—观察」会重复多轮，直到智能体认为信息足够，才给出最终答案。这就是 ReAct（推理+行动）循环。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 附加：轻量对话区 -->
+  <section class="section-sm">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">CHAT / 继续聊聊</span>
+        <h2>看完演示，还有什么想问的？</h2>
+        <p>和小智聊两句——它熟悉本站内容，也能帮你算一算、查一查。同样是教学演示，回答基于本地知识库，不联网。</p>
+      </div>
+      <div class="mini-chat">
+        <div class="mini-chat-quick">
+          <span class="mini-chat-quick-title">试试问：</span>
+          <button class="quick-q">智能体是什么？</button>
+          <button class="quick-q">和聊天机器人有啥区别？</button>
+          <button class="quick-q">帮我算 200 元打 85 折</button>
+          <button class="quick-q">北京今天天气怎么样？</button>
+          <button class="quick-q">100 美元等于多少人民币？</button>
+          <button class="quick-q">有哪些实验作品？</button>
+        </div>
+        <div class="mini-chat-window">
+          <div class="mini-chat-head"><span class="chat-dot"></span> 小智 · 在线 <button class="chat-clear" id="chat-clear">↺ 清空</button></div>
+          <div class="mini-chat-messages" id="chat-messages" aria-live="polite"></div>
+          <div class="chat-typing" id="chat-typing" hidden><span></span><span></span><span></span></div>
+          <form class="chat-input-row" id="chat-form">
+            <input type="text" id="chat-input" placeholder="输入问题，回车发送…" autocomplete="off">
+            <button type="submit" class="chat-send">发送 ➤</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        AgentScope
+        <p>生成式人工智能课程大作业 · 选题三「生成式 AI 科普专题站」，围绕智能体专题，作品均取自本学期实验成果。</p>
+      </div>
+      <div class="footer-links">
+        <div><h4>科普内容</h4><a href="pages/principle.html">原理讲解</a><a href="pages/capability.html">能力拆解</a><a href="pages/compare.html">效果对比</a></div>
+        <div><h4>实验成果</h4><a href="pages/gallery.html">作品示例</a><a href="pages/agent.html">体验智能体</a><a href="pages/notes.html">实验记录</a><a href="pages/about.html">关于与留言</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AgentScope · 自有域名 agent.com</span>
+      <span class="palette">配色 <i class="sw" style="background:#0F766E"></i><i class="sw" style="background:#5EEAD4"></i><i class="sw" style="background:#D9E9E5;border:1px solid #cbd5e1"></i></span>
+    </div>
+  </div>
+</footer>
+
+<script src="frontend/js/agent.js"></script>
+<script src="frontend/js/agent-chat.js"></script>
+</body>
+</html>
