@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgentScope · 智能体科普站 | agent.com</title>
+<meta name="description" content="围绕智能体（AI Agent）的生成式 AI 科普专题站：原理讲解、能力拆解、作品示例与效果对比，作品均取自本学期实验成果。">
+<link rel="icon" href="static/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body data-page="home">
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">A</span>
+      <span>AgentScope <span class="brand-sub">/ agent.com</span></span>
+    </a>
+    <button class="nav-toggle" aria-label="菜单">☰</button>
+    <div class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="principle.html">原理讲解</a>
+      <a href="capability.html">能力拆解</a>
+      <a href="gallery.html">作品示例</a>
+      <a href="compare.html">效果对比</a>
+      <a href="notes.html">实验记录</a>
+      <a href="about.html">关于</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-card">
+        <div class="hero-inner">
+          <span class="hero-badge"><span class="dot"></span> 生成式 AI 科普专题 · 智能体专题</span>
+          <h1>看懂<span class="hl">智能体</span><br>从一次对话到自主行动</h1>
+          <p>智能体并不神秘。本站用「原理讲解 → 能力拆解 → 作品示例 → 效果对比」四步，把它的构成、运行循环与真实成果讲清楚，所有示例都来自本学期的实验。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="principle.html">开始了解原理 →</a>
+            <a class="btn btn-ghost" href="gallery.html">看看作品示例</a>
+          </div>
+          <div class="hero-stats">
+            <div><b id="stat-entries">14</b><span>件实验成果</span></div>
+            <div><b id="stat-cats">5</b><span>个内容板块</span></div>
+            <div><b id="stat-media">4</b><span>类媒体形式</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三大板块 -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Explore / 探索路径</span>
+        <h2>三条主线，读懂智能体</h2>
+        <p>先弄懂它怎么运作，再看它能做什么，最后用对照实验看清它与普通对话的差别。</p>
+      </div>
+      <div class="pillars">
+        <a class="pillar" href="principle.html">
+          <span class="pillar-no">01</span>
+          <div class="pillar-icon" style="background:#e8f1ff;color:#1264d6">◈</div>
+          <h3>原理讲解</h3>
+          <p>四层结构、ReAct 循环、从 Prompt 到 Agent，用图解把概念拆到能看懂。</p>
+          <span class="more">进入原理讲解</span>
+        </a>
+        <a class="pillar" href="gallery.html">
+          <span class="pillar-no">02</span>
+          <div class="pillar-icon" style="background:#e0f7fb;color:#0e7490">▣</div>
+          <h3>作品示例</h3>
+          <p>文生图、数字人视频、AI 音乐、图像编辑，四类成果可现场播放查看。</p>
+          <span class="more">浏览作品示例</span>
+        </a>
+        <a class="pillar" href="compare.html">
+          <span class="pillar-no">03</span>
+          <div class="pillar-icon" style="background:#f1eafe;color:#7c3aed">⇄</div>
+          <h3>效果对比</h3>
+          <p>同一个任务，单轮提示与智能体、有无工具调用，结果并排放在一起看。</p>
+          <span class="more">查看效果对比</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 精选成果 -->
+  <section class="section-sm">
+    <div class="wrap">
+      <div class="section-head" style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap">
+        <div>
+          <span class="kicker">Featured / 精选</span>
+          <h2>值得一读的成果</h2>
+          <p>从 14 件实验成果里挑出的代表作，点进去可看全文、播放媒体并参与讨论。</p>
+        </div>
+        <a class="btn btn-ghost" href="gallery.html">查看全部 →</a>
+      </div>
+      <div class="grid" id="featured-grid"></div>
+    </div>
+  </section>
+
+  <!-- 一句话说明本站 -->
+  <section class="section-sm">
+    <div class="wrap">
+      <div class="panel" style="background:linear-gradient(135deg,#0b4aa8,#1264d6);color:#fff;border:0">
+        <span class="kicker" style="color:#bfdbfe">About this site</span>
+        <h3 style="font-size:1.5rem;margin-bottom:10px">一个可以长期维护的科普站</h3>
+        <p style="color:#dbeafe">内容与页面分离：所有成果集中在一个数据文件里，新增或修改作品不用改网页代码；纯静态架构，任何托管平台都能直接上线。</p>
+        <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn" style="background:#fff;color:var(--primary)" href="about.html">了解本站</a>
+          <a class="btn" style="background:rgba(255,255,255,.14);color:#fff" href="notes.html">查看实验记录</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        AgentScope
+        <p>生成式人工智能课程大作业 · 选题三「生成式 AI 科普专题站」，围绕智能体专题，作品均取自本学期实验成果。</p>
+      </div>
+      <div class="footer-links">
+        <div><h4>科普内容</h4><a href="principle.html">原理讲解</a><a href="capability.html">能力拆解</a><a href="compare.html">效果对比</a></div>
+        <div><h4>实验成果</h4><a href="gallery.html">作品示例</a><a href="notes.html">实验记录</a><a href="about.html">关于与留言</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AgentScope · 自有域名 agent.com</span>
+      <span class="palette">配色 <i class="sw" style="background:#1264D6"></i><i class="sw" style="background:#93C5FD"></i><i class="sw" style="background:#F8FAFC;border:1px solid #cbd5e1"></i></span>
+    </div>
+  </div>
+</footer>
+
+<script src="data/entries.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
