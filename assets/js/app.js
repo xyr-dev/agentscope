@@ -286,7 +286,12 @@
     var media = byId('d-media');
     var t = e.media_type;
     if (t === 'image') {
-      media.innerHTML = '<div class="media-block"><img src="' + esc(e.cover_path) + '" alt="' + esc(e.title) + '"></div>';
+      // 正文已内嵌图片时不重复渲染封面图（如文生图/图生图成果），否则显示封面
+      if (e.detail_html && /<img/i.test(e.detail_html)) {
+        media.innerHTML = '';
+      } else {
+        media.innerHTML = '<div class="media-block"><img src="' + esc(e.cover_path) + '" alt="' + esc(e.title) + '"></div>';
+      }
     } else if (t === 'video') {
       media.innerHTML = '<div class="media-block"><video controls poster="' + esc(e.cover_path) + '" preload="metadata">' +
         '<source src="' + esc(e.video_path) + '" type="video/mp4">你的浏览器不支持 video 标签，<a href="' + esc(e.video_path) + '">点此下载视频</a>。</video></div>';
