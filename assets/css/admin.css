@@ -16,9 +16,6 @@
 }
 .login-card h1 { font-size: 1.5rem; }
 .login-sub { color: var(--ink-muted); font-size: .85rem; margin: 4px 0 20px; }
-.demo-banner { background: #fff7ed; border: 1px solid #fed7aa; border-left: 4px solid #ea580c; border-radius: 8px; padding: 12px 14px; text-align: left; margin-bottom: 20px; }
-.demo-banner b { color: #9a3412; font-size: .84rem; }
-.demo-banner p { color: #7c2d12; font-size: .76rem; line-height: 1.6; margin-top: 4px; }
 #login-form { text-align: left; }
 #login-form label { display: block; font-size: .82rem; font-weight: 700; color: var(--ink-soft); margin: 12px 0 6px; }
 #login-form input[type=text], #login-form input[type=password] {
