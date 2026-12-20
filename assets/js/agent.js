@@ -1,216 +1,187 @@
 /* ============================================================
-   AgentScope · 对话智能体（教学演示）
-   本地知识库 + 关键词匹配 + 工具调用模拟 + 打字机效果
-   不联网、不执行真实操作。
+   AgentScope · 体验智能体（ReAct 循环演示）
+   教学演示：任务/工具返回均为预设内容，模拟 ReAct 推理结构。
    ============================================================ */
 (function () {
   "use strict";
 
+  // 每个场景：一组 ReAct 步骤。type: thought | action | observation | final
+  var SCENARIOS = {
+    weather: {
+      task: "今天需要带伞吗？",
+      steps: [
+        { type: "thought", text: "用户问是否需要带伞，我得先知道自己所在城市今天的天气。但我不掌握实时天气，需要调用天气查询工具。" },
+        { type: "action", text: "调用工具获取今日天气", tool: "🔧 weather(city=\"北京\", date=\"今天\")" },
+        { type: "observation", text: "工具返回：北京今天多云转小雨，降水概率 70%，气温 18–24℃，下午有短时降雨。" },
+        { type: "thought", text: "降水概率 70% 且下午有雨，足以建议带伞。信息已经足够，可以回答了。" },
+        { type: "final", text: "建议带伞 ☂️。北京今天多云转小雨，下午有短时降雨，降水概率约 70%。出门记得带把折叠伞，气温 18–24℃，体感偏凉。" }
+      ]
+    },
+    ticket: {
+      task: "帮我订明天去上海的车票",
+      steps: [
+        { type: "thought", text: "订票需要知道出发地、日期和车次。用户只说了「明天去上海」，出发地和具体时刻未知，我先查可用车次再决定是否需要追问。" },
+        { type: "action", text: "查询明天到上海的车次", tool: "🔧 search_trains(from=\"当前城市\", to=\"上海\", date=\"明天\")" },
+        { type: "observation", text: "找到 12 趟车次：早班 07:10（二等座 ¥553，余 23 张）、08:30（¥553，余 8 张）、中午 12:00（¥498，余 41 张）等。" },
+        { type: "thought", text: "车次很多，但用户没有说明偏好时间和座位等级。直接下单可能不合心意，应该先给出候选让用户确认，而不是擅自决定。" },
+        { type: "observation", text: "补充：用户历史订单偏好上午出发、二等座。" },
+        { type: "thought", text: "结合历史偏好，可以优先推荐上午车次，但仍需用户确认后再下单——涉及支付的操作不能自作主张。" },
+        { type: "final", text: "查到明天去上海的车次啦。按你以往偏好，推荐上午 07:10 那班（二等座 ¥553，余 23 张），或 08:30（余 8 张）。请确认选哪班，我再帮你下单——支付这一步需要你点头。" }
+      ]
+    },
+    calc: {
+      task: "算一下 15% 折扣后的价格",
+      steps: [
+        { type: "thought", text: "用户想算折扣价，但没有给原价。我需要先确认原价才能计算。不过用户可能是在问通用算法，我先演示一次计算过程。" },
+        { type: "action", text: "用计算器工具计算示例（原价 ¥200）", tool: "🔧 calculator(\"200 * (1 - 0.15)\")" },
+        { type: "observation", text: "工具返回：170。" },
+        { type: "thought", text: "结果 170 元。为了让回答有用，我给出公式并请用户提供原价，这样他能自己套用。" },
+        { type: "final", text: "折扣价 = 原价 × (1 − 15%) = 原价 × 0.85。比如原价 ¥200，折后就是 ¥170。把你的原价告诉我，我可以直接帮你算。" }
+      ]
+    },
+    restaurant: {
+      task: "推荐附近一家评分高的餐厅",
+      steps: [
+        { type: "thought", text: "「附近」需要位置信息。我先尝试用当前定位搜索周边餐厅，按评分排序。" },
+        { type: "action", text: "搜索附近高分餐厅", tool: "🔧 nearby_places(type=\"餐厅\", radius=\"2km\", sort=\"rating\")" },
+        { type: "observation", text: "返回 3 家：①面馆 4.8 分（步行 6 分钟，人均 ¥45）②家常菜 4.7 分（步行 10 分钟，人均 ¥68）③火锅 4.6 分（步行 15 分钟，人均 ¥95）。" },
+        { type: "thought", text: "评分最高的是那家面馆，距离也最近。用户没说口味和预算，我按评分和距离优先推荐，并列出其他选项。" },
+        { type: "final", text: "推荐你附近评分最高的「老巷面馆」⭐4.8，步行 6 分钟，人均 ¥45，招牌是牛肉面。如果想要别的口味：家常菜馆 4.7 分（¥68）、火锅 4.6 分（¥95）也都在附近。" }
+      ]
+    }
+  };
+
+  // 自定义任务的通用演示
+  function customScenario(task) {
+    return {
+      task: task,
+      steps: [
+        { type: "thought", text: "先理解用户的需求：「" + task + "」。我需要判断手头信息是否足够，缺什么就去找什么。" },
+        { type: "action", text: "检索相关信息", tool: "🔧 search(query=\"" + task + "\")" },
+        { type: "observation", text: "检索到相关资料，其中包含与任务直接相关的关键信息，可用于下一步判断。" },
+        { type: "thought", text: "信息基本齐全，可以给出回答。若涉及支付、下单等不可逆操作，仍需用户确认。" },
+        { type: "final", text: "已根据检索结果整理出答案。（这是教学演示：真实智能体会把检索到的具体内容整合进回答，这里展示的是它的工作结构。）" }
+      ]
+    };
+  }
+
   var byId = function (id) { return document.getElementById(id); };
-  var messagesEl = byId("chat-messages");
-  var typingEl = byId("chat-typing");
-  var form = byId("chat-form");
-  var input = byId("chat-input");
-  var clearBtn = byId("chat-clear");
+  var timeline = byId("react-timeline");
+  var counter = byId("step-counter");
+  var progress = byId("progress-fill");
+  var btnStart = byId("btn-start");
+  var btnReset = byId("btn-reset");
+  var btnNext = byId("btn-next");
+  var btnAuto = byId("btn-auto");
+  var speed = byId("speed");
+  var speedLabel = byId("speed-label");
+  var taskInput = byId("task-input");
+  var chips = document.querySelectorAll(".task-chip");
+
+  var current = null;   // 当前场景
+  var index = 0;        // 已展示步数
+  var autoTimer = null; // 自动播放定时器
+
+  var TYPE_LABEL = { thought: "Thought · 思考", action: "Action · 调用工具", observation: "Observation · 观察", final: "Final Answer · 最终回答" };
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function now() {
-    var d = new Date();
-    return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+
+  function renderStep(step, n) {
+    var el = document.createElement("div");
+    el.className = "step " + step.type;
+    var toolHtml = step.tool ? '<div class="step-tool">' + esc(step.tool) + "</div>" : "";
+    el.innerHTML =
+      '<div class="step-marker">' + n + "</div>" +
+      '<div class="step-body"><div class="step-label">' + TYPE_LABEL[step.type] + "</div>" +
+      '<div class="step-text">' + esc(step.text) + "</div>" + toolHtml + "</div>";
+    return el;
   }
 
-  // 知识库：每条含关键词与回答；tool 字段表示要模拟的工具调用
-  var KB = [
-    {
-      kw: ["智能体是什么", "什么是智能体", "智能体定义", "agent是什么", "智能体到底是什么", "介绍智能体"],
-      answer: "智能体（AI Agent）就是一个能「自己想办法把事做完」的程序。普通聊天机器人只会回答你的问题，而智能体能理解目标、拆分步骤、调用工具、根据结果再调整，直到把任务完成。\n\n本站把它拆成四层：模型（大脑）、工具（手脚）、记忆（经验）、执行（行动循环）。你可以去「原理讲解」看图解。"
-    },
-    {
-      kw: ["区别", "有什么不同", "和普通", "聊天机器人", "bot", "对话机器人"],
-      answer: "核心区别在「能不能主动做事」：\n\n• 普通聊天机器人：你问一句，它答一句，主要靠模型本身的知识。\n• 智能体：接到目标后会自己规划步骤，调用外部工具（搜索、计算、数据库），观察结果再决定下一步，直到任务完成。\n\n简单说，机器人擅长「说」，智能体擅长「做」。本站「效果对比」页有同一任务下的并排对照。"
-    },
-    {
-      kw: ["工具", "调用", "function call", "怎么用工具", "哪些工具"],
-      answer: "智能体光靠语言模型是不够的——模型不知道今天的天气，也不会真的下单。所以它要学会「调用工具」：\n\n① 判断当前需要什么工具；② 按格式把参数填好发起调用；③ 读工具返回的结果；④ 把结果纳入下一步思考。\n\n本站实验里用到的工具包括搜索、计算器、图像生成、数据库查询等。你问我「算一下折扣」或「今天带不带伞」，我就会演示一次工具调用。"
-    },
-    {
-      kw: ["react", "思考行动观察", "循环", "推理", "工作过程"],
-      answer: "ReAct = Reasoning（推理）+ Acting（行动）。它把智能体的工作过程组织成一个循环：\n\nThought 思考 → Action 调用工具 → Observation 观察结果 → 再思考……直到信息足够，给出 Final Answer。\n\n这个循环的好处是：每一步都有据可依，还能根据真实反馈随时调整，而不是一口气瞎猜。「原理讲解」页有这个循环的可视化。"
-    },
-    {
-      kw: ["记忆", "上下文", "向量库", "记住"],
-      answer: "智能体的记忆分两种：短期记忆（上下文窗口）保存当前对话的内容，让它记得你刚说过什么；长期记忆（向量数据库）把过往信息存起来，需要时再检索出来。\n\n有了记忆，智能体才能「记住偏好、连贯对话」，而不是每次都从零开始。本站「能力拆解」页专门讲了这块。"
-    },
-    {
-      kw: ["规划", "反思", "分解", "步骤", "拆解任务"],
-      answer: "面对复杂任务，智能体要先把大目标切成小步骤（规划），执行过程中还要检查结果、发现偏差就调整（反思）。\n\n比如「订一张去上海的车票」：先确认出发地和时间 → 查车次 → 比较价格 → 需要你确认 → 才下单。涉及支付这类不可逆操作，负责任的智能体一定会先征求你的同意。"
-    },
-    {
-      kw: ["四层", "构成", "结构", "组成", "模型工具记忆执行"],
-      answer: "本站把智能体拆成四层：\n\n1️⃣ 模型——大脑，负责理解和推理；\n2️⃣ 工具——手脚，让它能查、能算、能操作；\n3️⃣ 记忆——经验，保存上下文和长期知识；\n4️⃣ 执行——循环，把思考、行动、观察串起来。\n\n这四层配合，智能体才能从「会聊天」走到「会做事」。首页封面图就是这四层结构。"
-    },
-    {
-      kw: ["作品", "实验", "成果", "有哪些", "做了什么", "案例"],
-      answer: "本站收录了本学期生成式 AI 实验的 14 件成果，主要有：\n\n• 智能体原理图解（四层结构、ReAct 循环）\n• 文生图与图像编辑（局部重绘、老照片修复）\n• AI 语音克隆与数字人（含《晚风里的老巷》音乐视频）\n• 效果对比实验（单轮提示 vs 智能体、有无工具调用）\n\n去「作品示例」可以看全部，还能播放视频和音乐。"
-    },
-    {
-      kw: ["智能体安全", "伦理", "风险", "伪造", "滥用"],
-      answer: "好问题。智能体能力越强，越要注意伦理和安全：比如语音克隆可能被用于伪造他人声音，AI 修复可能篡改历史照片。\n\n所以在实验里我们强调「AI 生成 + 人工审校」——AI 能快速搭框架、做修复，但最终效果必须人工把关；涉及支付、个人信息、对外发布的操作，也应该由人确认。技术本身中立，用法决定对错。"
+  function updateProgress() {
+    var total = current ? current.steps.length : 0;
+    counter.textContent = index + " / " + total + " 步";
+    progress.style.width = total ? (index / total * 100) + "%" : "0";
+    btnNext.disabled = !current || index >= total;
+    btnAuto.disabled = !current || index >= total;
+  }
+
+  function stopAuto() {
+    if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+    if (btnAuto) btnAuto.textContent = "⏵ 自动播放";
+  }
+
+  function nextStep() {
+    if (!current || index >= current.steps.length) { stopAuto(); return; }
+    var empty = byId("react-empty");
+    if (empty) empty.remove();
+    timeline.appendChild(renderStep(current.steps[index], index + 1));
+    index++;
+    updateProgress();
+    timeline.scrollTop = timeline.scrollHeight;
+    if (index >= current.steps.length) stopAuto();
+  }
+
+  function start() {
+    stopAuto();
+    var task = taskInput.value.trim();
+    var key = null;
+    chips.forEach(function (c) { if (c.classList.contains("active")) key = c.getAttribute("data-task"); });
+    if (task) {
+      current = customScenario(task);
+    } else if (key && SCENARIOS[key]) {
+      current = SCENARIOS[key];
+    } else {
+      alert("请选一个示例任务，或在输入框里写一个任务。");
+      return;
     }
-  ];
+    index = 0;
+    timeline.innerHTML = "";
+    updateProgress();
+    nextStep();
+  }
 
-  // 工具型问题单独识别（会先显示工具调用卡片）
-  var TOOLS = [
-    {
-      test: function (q) { return /算|计算|折|折扣|多少钱|价格|%|百分之/.test(q) && /[0-9一二三四五六七八九十百]/.test(q); },
-      call: function (q) {
-        // 提取「X元打Y折」或「X的Y%折扣」
-        var price = q.match(/([0-9]+(?:\.[0-9]+)?)\s*元/);
-        var discount = q.match(/打\s*([0-9]+(?:\.[0-9]+)?)\s*折/) || q.match(/([0-9]+)\s*折/);
-        var percent = q.match(/([0-9]+)\s*%/);
-        var p = price ? parseFloat(price[1]) : 200;
-        var rate;
-        if (discount) {
-          var d = parseFloat(discount[1]);
-          // 中文折扣：8.5折=0.85；85折也指0.85（>10 时按百分比折算）
-          rate = d > 10 ? d / 100 : d / 10;
-        }
-        else if (percent) rate = 1 - parseFloat(percent[1]) / 100;
-        else rate = 0.85;
-        var result = Math.round(p * rate * 100) / 100;
-        return {
-          name: "计算器",
-          code: 'calculator("' + p + " × " + rate + '")',
-          result: "折后价格 = " + p + " × " + rate + " = " + result + " 元。",
-          answer: "帮你算好啦：「" + result + " 元」。\n\n计算过程：原价 " + p + " 元 × 折扣系数 " + rate + " = " + result + " 元。\n\n（演示：我调用了计算器工具。真实智能体会把计算交给工具，而不是自己心算，这样更准确。）"
-        };
-      }
-    },
-    {
-      test: function (q) { return /天气|带伞|下雨|降雨|气温|穿什么/.test(q); },
-      call: function () {
-        return {
-          name: "天气查询",
-          code: 'weather(city="北京", date="今天")',
-          result: "北京今天多云转小雨，降水概率 70%，18–24℃，下午短时降雨。",
-          answer: "建议带伞 ☂️。\n\n我查到北京今天多云转小雨，降水概率约 70%，下午有短时降雨，气温 18–24℃。带把折叠伞更稳妥。\n\n（演示：这是我调用天气工具拿到的结果。真实智能体会接入实时天气 API。）"
-        };
-      }
-    },
-    {
-      test: function (q) { return /查|搜索|检索|搜一下|找一下/.test(q) && !/工具|怎么用/.test(q); },
-      call: function (q) {
-        return {
-          name: "搜索",
-          code: 'search(query="' + q.replace(/"/g, "") + '")',
-          result: "检索到相关资料，其中包含与问题相关的关键信息。",
-          answer: "我帮你检索了相关信息。教学演示里我预置了结果——真实智能体会调用搜索工具拿到实时内容，再整合进回答。\n\n如果你想了解本站的知识（智能体原理、工具、记忆等），直接问我就好，这些我都熟。"
-        };
-      }
-    }
-  ];
+  function reset() {
+    stopAuto();
+    current = null;
+    index = 0;
+    timeline.innerHTML =
+      '<div class="react-empty" id="react-empty">' +
+      '<div class="react-empty-icon">◇</div><p>选好任务后点「开始演示」</p>' +
+      "<span>智能体的每一步思考都会显示在这里</span></div>";
+    updateProgress();
+  }
 
-  var FALLBACKS = [
-    "这个问题我暂时没有把握，不过我可以帮你解答智能体相关的内容——比如它是什么、怎么调用工具、ReAct 循环是什么。你也可以去「原理讲解」和「能力拆解」看看。",
-    "我主要熟悉本站的科普内容：智能体的四层结构、工具调用、记忆、规划反思，还有我们的实验作品。换个相关的问题问问看？",
-    "嗯，这个超出了我的本地知识库啦。我是教学演示助手，回答基于预设内容。不如问我「智能体和聊天机器人的区别」，或者让我帮你算个折扣试试。"
-  ];
-  var fallbackIdx = 0;
-
-  function matchKB(q) {
-    var best = null, bestScore = 0;
-    KB.forEach(function (item) {
-      var score = 0;
-      item.kw.forEach(function (k) { if (q.indexOf(k) !== -1) score += k.length; });
-      if (score > bestScore) { bestScore = score; best = item; }
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      chips.forEach(function (c) { c.classList.remove("active"); });
+      chip.classList.add("active");
+      taskInput.value = "";
+      reset();
     });
-    return bestScore > 0 ? best : null;
-  }
-
-  function addMessage(role, html, toolHtml) {
-    var wrap = document.createElement("div");
-    wrap.className = "msg " + role;
-    var avatar = role === "user" ? "我" : "A";
-    var inner = '<div class="msg-avatar">' + avatar + "</div>" +
-      '<div><div class="msg-bubble">' + html + (toolHtml || "") + "</div>" +
-      '<div class="msg-time">' + now() + "</div></div>";
-    wrap.innerHTML = inner;
-    messagesEl.appendChild(wrap);
-    messagesEl.scrollTop = messagesEl.scrollHeight;
-    return wrap;
-  }
-
-  // 打字机：逐字显示回答
-  function typeAnswer(bubble, text, done) {
-    var i = 0;
-    bubble.textContent = "";
-    var timer = setInterval(function () {
-      i += 2;
-      bubble.textContent = text.slice(0, i);
-      messagesEl.scrollTop = messagesEl.scrollHeight;
-      if (i >= text.length) {
-        clearInterval(timer);
-        bubble.textContent = text;
-        if (done) done();
-      }
-    }, 18);
-  }
-
-  function botRespond(q) {
-    typingEl.hidden = false;
-    messagesEl.scrollTop = messagesEl.scrollHeight;
-
-    setTimeout(function () {
-      typingEl.hidden = true;
-      var toolHtml = "";
-      var answer = null;
-
-      // 先检查工具型问题
-      var tool = null;
-      TOOLS.forEach(function (t) { if (!tool && t.test(q)) tool = t; });
-      if (tool) {
-        var res = tool.call(q);
-        toolHtml = '<div class="tool-card"><div class="tool-title">🔧 调用工具：' + esc(res.name) + "</div>" +
-          '<div class="tool-code">' + esc(res.code) + "</div>" +
-          '<div class="tool-result">→ ' + esc(res.result) + "</div></div>";
-        answer = res.answer;
-      } else {
-        var hit = matchKB(q);
-        if (hit) answer = hit.answer;
-        else answer = FALLBACKS[fallbackIdx++ % FALLBACKS.length];
-      }
-
-      // 先显示带工具卡片的空气泡，再打字（文本放在独立 span，避免覆盖工具卡片）
-      var wrap = addMessage("bot", '<span class="type-text"></span>' + toolHtml);
-      var textEl = wrap.querySelector(".type-text");
-      typeAnswer(textEl, answer);
-    }, 600);
-  }
-
-  function send(q) {
-    q = (q || "").trim();
-    if (!q) return;
-    addMessage("user", esc(q));
-    input.value = "";
-    botRespond(q);
-  }
-
-  form.addEventListener("submit", function (e) { e.preventDefault(); send(input.value); });
-  clearBtn.addEventListener("click", function () {
-    messagesEl.innerHTML = "";
-    welcome();
   });
-  document.querySelectorAll(".quick-q").forEach(function (btn) {
-    btn.addEventListener("click", function () { send(btn.textContent); });
+  taskInput.addEventListener("input", function () {
+    if (taskInput.value.trim()) chips.forEach(function (c) { c.classList.remove("active"); });
   });
-
-  function welcome() {
-    addMessage("bot", "你好，我是小智 👋\n\n我熟悉本站关于智能体的所有内容，也能帮你算一算、查一查。有什么想问的？");
+  speed.addEventListener("input", function () {
+    var s = (parseInt(speed.value, 10) / 1000).toFixed(1);
+    speedLabel.textContent = s + " 秒/步";
+    if (autoTimer) { stopAuto(); toggleAuto(); }
+  });
+  btnStart.addEventListener("click", start);
+  btnReset.addEventListener("click", reset);
+  btnNext.addEventListener("click", function () { stopAuto(); nextStep(); });
+  function toggleAuto() {
+    if (autoTimer) { stopAuto(); return; }
+    if (!current || index >= current.steps.length) return;
+    btnAuto.textContent = "⏸ 暂停";
+    autoTimer = setInterval(nextStep, parseInt(speed.value, 10));
+    nextStep();
   }
+  btnAuto.addEventListener("click", toggleAuto);
 
-  welcome();
+  reset();
 })();
