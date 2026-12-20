@@ -152,7 +152,7 @@
   function cardHTML(e) {
     var tagCls = MEDIA_TAG_CLASS[e.media_type] || '';
     return '<a class="card" href="detail.html?id=' + e.entry_id + '">' +
-      '<div class="card-cover"><img src="' + esc(e.cover_path) + '" alt="' + esc(e.title) + '" loading="lazy">' +
+      '<div class="card-cover"><img src="' + esc(e.cover_path) + '" alt="' + esc(e.title) + '">' +
       '<span class="card-badge tag ' + tagCls + '">' + (MEDIA_LABEL[e.media_type] || e.media_type) + '</span></div>' +
       '<div class="card-body"><h3>' + esc(e.title) + '</h3><p>' + esc(e.summary) + '</p>' +
       '<div class="card-meta"><span>' + esc(SLUG_LABEL[e.slug] || '') + ' · ' + (e.read_min || 3) + ' 分钟</span>' +
@@ -209,9 +209,9 @@
     el.innerHTML = groups.map(function (g) {
       return '<article class="compare-card"><div class="cc-head"><h3>' + esc(g.title) + '</h3><p>' + esc(g.desc) + '</p></div>' +
         '<div class="compare-pair">' +
-        '<div class="compare-pane pane-before"><figure><img src="' + esc(g.before) + '" alt="改进前" loading="lazy"></figure><span class="pane-label">改进前 · 单轮</span></div>' +
+        '<div class="compare-pane pane-before"><figure><img src="' + esc(g.before) + '" alt="改进前"></figure><span class="pane-label">改进前 · 单轮</span></div>' +
         '<div class="compare-divider"></div>' +
-        '<div class="compare-pane pane-after"><figure><img src="' + esc(g.after) + '" alt="改进后" loading="lazy"></figure><span class="pane-label">改进后 · 智能体</span></div>' +
+        '<div class="compare-pane pane-after"><figure><img src="' + esc(g.after) + '" alt="改进后"></figure><span class="pane-label">改进后 · 智能体</span></div>' +
         '</div><div class="compare-note">' + esc(g.note) + '</div></article>';
     }).join('');
 
@@ -220,9 +220,9 @@
     if (strip) {
       strip.innerHTML = '<article class="compare-card"><div class="cc-head"><h3>图像编辑前后对照：老照片修复</h3>' +
         '<p>本学期的图生图实验成果，左为原图，右为修复后效果。</p></div><div class="compare-pair">' +
-        '<div class="compare-pane pane-before"><figure><img src="static/img/cats/cat-compare-before.png" alt="修复前" loading="lazy"></figure><span class="pane-label">修复前</span></div>' +
+        '<div class="compare-pane pane-before"><figure><img src="static/img/cats/cat-compare-before.png" alt="修复前"></figure><span class="pane-label">修复前</span></div>' +
         '<div class="compare-divider"></div>' +
-        '<div class="compare-pane pane-after"><figure><img src="static/img/cats/cat-compare-after.png" alt="修复后" loading="lazy"></figure><span class="pane-label">修复后</span></div>' +
+        '<div class="compare-pane pane-after"><figure><img src="static/img/cats/cat-compare-after.png" alt="修复后"></figure><span class="pane-label">修复后</span></div>' +
         '</div></article>';
     }
   }
