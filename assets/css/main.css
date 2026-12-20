@@ -179,6 +179,12 @@ img { max-width: 100%; display: block; }
 .compare-divider { width: 2px; background: linear-gradient(var(--primary-light), var(--primary)); }
 .compare-note { padding: 16px 22px 20px; color: var(--ink-soft); font-size: .9rem; }
 
+/* 老照片修复对照：正方形人像完整显示，不裁切；两图并排 */
+.compare-restore { display: flex; }
+.compare-restore .compare-pane { flex: 1 1 0; min-width: 0; background: #e8eee9; }
+.compare-restore .compare-divider { flex: 0 0 2px; width: 2px; }
+.compare-restore img.restore-img { width: 100%; aspect-ratio: 1/1; object-fit: contain; display: block; }
+
 /* ---------------- 详情页 ---------------- */
 .detail-wrap { max-width: 940px; margin: 0 auto; }
 .crumb { font-size: .85rem; color: var(--ink-muted); margin-bottom: 18px; }
