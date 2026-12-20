@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<base href="../">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>效果对比 · AgentScope 智能体科普站</title>
+<meta name="description" content="同一个任务，单轮提示与智能体、有无工具调用的结果并排对照，直观看到智能体的差别。">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="frontend/css/main.css">
+</head>
+<body data-page="compare">
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="pages/index.html">
+      <span class="brand-mark">A</span>
+      <span>AgentScope <span class="brand-sub">/ agent.com</span></span>
+    </a>
+    <button class="nav-toggle" aria-label="菜单">☰</button>
+    <div class="nav-links">
+      <a href="pages/index.html">首页</a>
+      <a href="pages/principle.html">原理讲解</a>
+      <a href="pages/capability.html">能力拆解</a>
+      <a href="pages/gallery.html">作品示例</a>
+      <a href="pages/compare.html">效果对比</a>
+      <a href="pages/agent.html">体验智能体</a>
+      <a href="pages/notes.html">实验记录</a>
+      <a href="pages/about.html">关于</a>
+      <a href="pages/login.html">管理后台</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="section-sm">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:0">
+        <span class="kicker">Compare / 对比</span>
+        <h1 style="font-size:clamp(1.8rem,4.4vw,2.6rem)">把差别摆在一起看</h1>
+        <p>原理讲得再多，不如一组对照来得直观。这里用两个任务展示：同一句话直接问，与交给能调用工具、会反思的智能体，结果有什么不同。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm" style="padding-top:20px">
+    <div class="wrap">
+      <div class="compare-grid" id="compare-grid"></div>
+
+      <div class="section-head" style="margin:48px 0 22px">
+        <span class="kicker">Extra / 图像编辑对照</span>
+        <h2 style="font-size:1.5rem">再看一组：图像修复前后</h2>
+        <p>来自本学期图像编辑实验，同一张老照片修复前与修复后的效果对照。</p>
+      </div>
+      <div id="repair-strip"></div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="wrap">
+      <div class="panel">
+        <h3>怎么读这组对比？</h3>
+        <p>关键不在「谁回答得更长」，而在有没有「行动 → 观察 → 再行动」的闭环。左侧是一次性生成，说得多、做得少；右侧每一步都能看到工具的真实反馈，错了可以换方法重来——这正是智能体与普通对话的本质差别。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        AgentScope
+        <p>生成式人工智能课程大作业 · 选题三「生成式 AI 科普专题站」，围绕智能体专题，作品均取自本学期实验成果。</p>
+      </div>
+      <div class="footer-links">
+        <div><h4>科普内容</h4><a href="pages/principle.html">原理讲解</a><a href="pages/capability.html">能力拆解</a><a href="pages/compare.html">效果对比</a></div>
+        <div><h4>实验成果</h4><a href="pages/gallery.html">作品示例</a><a href="pages/notes.html">实验记录</a><a href="pages/about.html">关于与留言</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AgentScope · 自有域名 agent.com</span>
+      <span class="palette">配色 <i class="sw" style="background:#0F766E"></i><i class="sw" style="background:#5EEAD4"></i><i class="sw" style="background:#D9E9E5;border:1px solid #cbd5e1"></i></span>
+    </div>
+  </div>
+</footer>
+
+<script src="database/entries.js"></script>
+<script src="frontend/js/app.js"></script>
+</body>
+</html>
