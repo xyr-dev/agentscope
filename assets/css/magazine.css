@@ -17,11 +17,6 @@
   line-height: 1; color: var(--ink);
 }
 .mz-masthead .mz-title span { color: var(--primary); }
-.mz-masthead .mz-issue {
-  font-size: .74rem; letter-spacing: 1.5px; color: var(--ink-muted); font-weight: 700;
-  text-transform: uppercase; text-align: right;
-}
-.mz-masthead .mz-issue b { color: var(--primary); }
 
 /* ---------- 封面故事 ---------- */
 .mz-cover {
